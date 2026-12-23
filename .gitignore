@@ -1,0 +1,7 @@
+
+# >>> atlas-skills >>>
+# Local junctions and machine-specific Atlas workflow settings.
+.agents/skills/atlas-skills/
+.atlas/
+atlas-workflow.local.yaml
+# <<< atlas-skills >>>

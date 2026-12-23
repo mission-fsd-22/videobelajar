@@ -30,12 +30,30 @@ document.querySelector('.newsletter-form').addEventListener('submit', (event) =>
   event.preventDefault();
 });
 
-// WP-08 consumes this state after the catalog:ready event, using the same records
-// that produced the visible card nodes.
 export const catalogState = { categories: [], courses: [], cards: [] };
 const tabs = document.querySelector('#course-tabs');
 const cards = document.querySelector('#course-cards');
 const status = document.querySelector('#catalog-status');
+function selectCategory(id) {
+  if (!catalogState.categories.some(category => category.id === id)) return;
+  const all = id === 'semua-kelas';
+  const visible = catalogState.courses.flatMap((course, index) =>
+    all || course.kategori === id ? [catalogState.cards[index]] : []);
+  cards.replaceChildren(...visible);
+  for (const tab of tabs.querySelectorAll('.course-tab')) {
+    const selected = tab.dataset.categoryId === id;
+    tab.setAttribute('aria-current', String(selected));
+    tab.setAttribute('aria-pressed', String(selected));
+  }
+  status.textContent = visible.length ? '' : all
+    ? 'Belum ada course tersedia.'
+    : 'Belum ada course dalam kategori ini.';
+}
+
+tabs.addEventListener('click', event => {
+  const tab = event.target.closest('.course-tab');
+  if (tab && tabs.contains(tab)) selectCategory(tab.dataset.categoryId);
+});
 
 function requiredText(value) {
   return typeof value === 'string' && value.trim().length > 0;
@@ -137,11 +155,12 @@ async function loadCatalog() {
     if (!response.ok) throw new Error('network');
     const data = validateCatalog(await response.json());
     await verifyAssets(data.courses);
-    const tabNodes = data.categories.map((category, index) => {
+    const tabNodes = data.categories.map(category => {
       const tab = element('button', 'course-tab', category.label);
       tab.type = 'button';
       tab.dataset.categoryId = category.id;
-      tab.setAttribute('aria-current', index === 0 ? 'true' : 'false');
+      tab.setAttribute('aria-current', String(category.id === 'semua-kelas'));
+      tab.setAttribute('aria-pressed', String(category.id === 'semua-kelas'));
       return tab;
     });
     const cardNodes = data.courses.map(cardFor);
@@ -150,7 +169,7 @@ async function loadCatalog() {
     catalogState.categories = data.categories;
     catalogState.courses = data.courses;
     catalogState.cards = cardNodes;
-    status.textContent = data.courses.length ? '' : 'Belum ada course tersedia.';
+    selectCategory('semua-kelas');
     document.dispatchEvent(new CustomEvent('catalog:ready', { detail: catalogState }));
   } catch {
     tabs.replaceChildren();

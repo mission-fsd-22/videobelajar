@@ -33,7 +33,7 @@ img{max-width:100%}
 .catalog-intro{color:#777;margin:0 0 42px}
 .course-tabs{min-height:52px}
 .course-tabs{display:flex;align-items:center;gap:28px;overflow-x:auto;white-space:nowrap;border-bottom:1px solid #e7e7e7;margin-bottom:30px}
-.course-tab{position:relative;flex:none;border:0;background:none;color:#666;min-height:52px;padding:10px 0;font-weight:600;cursor:default}
+.course-tab{position:relative;flex:none;border:0;background:none;color:#666;min-height:52px;padding:10px 0;font-weight:600;cursor:pointer}
 .course-tab[aria-current="true"]{color:#f36d26}
 .course-tab[aria-current="true"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;border-radius:5px;background:#f36d26}
 .catalog-status:empty{display:none}

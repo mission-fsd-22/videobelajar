@@ -3,9 +3,11 @@ import { isDemoLoggedIn } from '/demo-state.js';
 const menuButton = document.querySelector('.menu-toggle');
 const links = document.querySelector('#public-links');
 const avatar = document.querySelector('#demo-avatar');
+const headerCategory = document.querySelector('#header-category');
 const wideHeader = window.matchMedia('(min-width: 48rem)');
 const loggedIn = isDemoLoggedIn();
 avatar.hidden = !loggedIn;
+headerCategory.hidden = !loggedIn;
 menuButton.hidden = loggedIn;
 
 function syncNavigation() {

@@ -11,7 +11,9 @@ img{max-width:100%}
 .header-inner{height:80px;display:flex;align-items:center;justify-content:space-between}
 .brand{display:inline-flex;align-items:center}
 .brand img{width:215px;height:auto;display:block}
-.public-nav{position:relative}
+.public-nav{position:relative;display:flex;align-items:center;gap:36px}
+.header-category{color:#777;font-size:.95rem;font-weight:600}
+.header-category[hidden]{display:none}
 .public-links{display:flex;align-items:center;gap:12px;list-style:none;margin:0;padding:0}
 .public-links[hidden]{display:none}
 .public-links a{display:inline-flex;align-items:center;justify-content:center;min-width:100px;min-height:42px;padding:8px 16px;border-radius:8px;text-decoration:none;font-weight:700}
@@ -86,6 +88,7 @@ img{max-width:100%}
   .header-inner{height:72px}
   .brand img{width:165px}
   .menu-toggle{display:grid;place-items:center;min-width:44px;min-height:44px}
+  .header-category{display:none}
   .menu-toggle[hidden]{display:none}
   .menu-toggle img{width:24px;height:24px}
   .public-links{position:absolute;z-index:5;top:calc(100% + 8px);right:0;width:min(250px,calc(100vw - 40px));padding:12px;display:grid;gap:8px;background:#fff;border:1px solid #ddd;border-radius:10px;box-shadow:0 12px 28px #0002}

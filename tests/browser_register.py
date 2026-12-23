@@ -147,7 +147,7 @@ def state(browser):
 
 def expect_failure(browser, values, expected_field):
     browser.js("localStorage.clear()")
-    result = submit(browser, values)
+    result = submit(browser, values, keyboard=True)
     assert result["feedbackState"] == "error" and result["feedback"]
     assert result["invalid"] == [expected_field] and result["focus"] == expected_field
     assert result["record"] is None and result["storageKeys"] == []
@@ -167,7 +167,13 @@ def main():
         try:
             observations["browser"] = browser.version
             browser.viewport(1440, 900)
-            browser.goto(origin + "/register")
+            browser.goto(origin + "/")
+            browser.js("document.querySelector('.register-link').click()")
+            for _ in range(100):
+                if browser.js("location.pathname") == "/register/":
+                    break
+                time.sleep(.05)
+            assert browser.js("location.pathname") == "/register/"
             initial = state(browser)
             assert initial["feedbackHidden"] and initial["record"] is None
             assert initial["genderOptions"] == ["Wanita", "Pria"]

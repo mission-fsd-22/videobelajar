@@ -32,9 +32,27 @@ img{max-width:100%}
 .catalog h2{font-size:clamp(1.7rem,2.6vw,2rem);line-height:1.2;margin:0 0 8px}
 .catalog-intro{color:#777;margin:0 0 42px}
 .course-tabs{min-height:52px}
+.course-tabs{display:flex;align-items:center;gap:28px;overflow-x:auto;white-space:nowrap;border-bottom:1px solid #e7e7e7;margin-bottom:30px}
+.course-tab{position:relative;flex:none;border:0;background:none;color:#666;min-height:52px;padding:10px 0;font-weight:600;cursor:default}
+.course-tab[aria-current="true"]{color:#f36d26}
+.course-tab[aria-current="true"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;border-radius:5px;background:#f36d26}
 .catalog-status:empty{display:none}
-.catalog-status{color:#555;margin:8px 0 0}
+.catalog-status{color:#555;margin:8px 0 28px}
 .course-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.course-card{min-width:0;padding:18px;border:1px solid #eee;border-radius:10px;background:#fff;box-shadow:0 4px 8px #00000012}
+.course-cover{display:block;width:100%;aspect-ratio:310/193;object-fit:cover;border-radius:9px}
+.course-content{padding-top:16px}
+.course-title{font-size:1.12rem;line-height:1.35;margin:0 0 8px}
+.course-description{color:#666;margin:0 0 16px;line-height:1.5}
+.course-instructor{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.instructor-avatar{width:42px;height:42px;object-fit:cover;border-radius:10px}
+.course-instructor strong,.course-instructor span{display:block;line-height:1.35}
+.course-instructor span{font-size:.88rem;color:#777}
+.course-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.course-rating{display:flex;align-items:center;gap:1px;min-width:0}
+.rating-star{width:17px;height:17px}
+.rating-value{margin-left:6px;font-size:.84rem;color:#777;white-space:nowrap}
+.course-price{font-size:1.35rem;color:#3ecb4e;white-space:nowrap}
 .newsletter{min-height:400px;display:grid;place-items:center;margin-top:64px;padding:48px;background-image:url('/assets/CTA_Banner.jpg')}
 .newsletter-content{max-width:540px}
 .eyebrow{color:#d4d4d4;margin:0;font-size:1rem}
@@ -77,7 +95,21 @@ img{max-width:100%}
   .catalog h2{font-size:1.65rem}
   .catalog-intro{margin-bottom:32px}
   .course-tabs{min-height:44px}
+  .course-tabs{gap:22px;margin-bottom:22px}
+  .course-tab{min-height:44px}
   .course-cards{grid-template-columns:1fr;gap:18px}
+  .course-card{display:grid;grid-template-columns:82px minmax(0,1fr);gap:12px;padding:12px;order:var(--mobile-order)}
+  .course-cover{width:82px;height:82px;aspect-ratio:auto}
+  .course-content{padding:0}
+  .course-title{font-size:1rem;margin:0 0 8px}
+  .course-description{display:none}
+  .course-instructor{margin-bottom:8px}
+  .instructor-avatar{width:34px;height:34px}
+  .course-instructor strong{font-size:.85rem}
+  .course-instructor span{font-size:.75rem}
+  .rating-star{width:13px;height:13px}
+  .rating-value{font-size:.75rem}
+  .course-price{font-size:1rem}
   .newsletter{margin-top:34px;min-height:0;padding:56px 20px}
   .newsletter h2{font-size:1.8rem}
   .newsletter-content>p:not(.eyebrow){margin-bottom:30px}

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Masuk | videobelajar</title>
   <link rel="stylesheet" href="/styles.css">
+  <script src="/login/login.js" type="module"></script>
 </head>
 <body class="account-page login-page">
   <header class="site-header">
@@ -18,7 +19,7 @@
         <h1 id="account-title">Masuk ke Akun</h1>
         <p>Yuk, lanjutin belajarmu di videobelajar.</p>
       </div>
-      <form id="login-form" class="account-form" autocomplete="on">
+      <form id="login-form" class="account-form" autocomplete="on" novalidate>
         <div class="form-field">
           <label for="login-email">E-Mail <span class="required-mark" aria-hidden="true">*</span></label>
           <input id="login-email" name="email" type="email" autocomplete="email" required>
@@ -28,8 +29,9 @@
           <div class="password-field"><input id="login-password" name="password" type="password" autocomplete="current-password" required><img src="/assets/eye-off-icon.svg" alt="" aria-hidden="true"></div>
         </div>
         <div class="deferred-row"><span>Lupa Password?</span></div>
+        <p id="login-feedback" class="account-feedback" data-state="error" role="status" aria-live="polite" hidden></p>
         <div class="account-actions">
-          <button class="account-primary" type="button" aria-disabled="true" title="Masuk tersedia pada tahap berikutnya">Masuk</button>
+          <button class="account-primary" type="submit">Masuk</button>
           <a class="account-secondary" href="/register">Daftar</a>
         </div>
         <div class="account-divider"><span>atau</span></div>

@@ -1,15 +1,22 @@
+import { isDemoLoggedIn } from '/demo-state.js';
+
 const menuButton = document.querySelector('.menu-toggle');
 const links = document.querySelector('#public-links');
+const avatar = document.querySelector('#demo-avatar');
 const wideHeader = window.matchMedia('(min-width: 48rem)');
+const loggedIn = isDemoLoggedIn();
+avatar.hidden = !loggedIn;
+menuButton.hidden = loggedIn;
 
 function syncNavigation() {
   const wide = wideHeader.matches;
-  links.hidden = !wide;
+  links.hidden = loggedIn || !wide;
   menuButton.setAttribute('aria-expanded', 'false');
   menuButton.setAttribute('aria-label', 'Buka menu');
 }
 
 menuButton.addEventListener('click', () => {
+  if (loggedIn) return;
   const opening = links.hidden;
   links.hidden = !opening;
   menuButton.setAttribute('aria-expanded', String(opening));

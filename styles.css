@@ -99,6 +99,9 @@ img{max-width:100%}
 
 /* Account pages share the public brand and keep their forms independent. */
 .account-main{padding:64px 20px 80px}
+@media(min-width:768px){
+  .login-page .account-main{display:grid;place-items:center;min-height:calc(100vh - 80px);padding-block:64px}
+}
 .account-card{width:min(100%,590px);margin:auto;padding:36px;border:1px solid #e9e9ee;border-radius:5px;background:#fff}
 .account-heading{text-align:center;margin-bottom:38px}
 .account-heading h1{font-size:2rem;line-height:1.2;margin:0 0 10px;font-weight:700}

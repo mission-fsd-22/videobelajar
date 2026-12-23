@@ -154,9 +154,16 @@ img{max-width:100%}
 .phone-code img:first-child{width:42px;height:46px;padding:10px;background:#f4f4f8;object-fit:contain;border-right:1px solid #dfe0e4}
 .phone-code img:last-child{width:20px;height:20px;margin-left:auto;margin-right:10px}
 .deferred-row{text-align:right;color:#62666f;margin-top:-4px}
+.account-feedback{margin:0;padding:10px 14px;border-radius:6px;font-size:.95rem;overflow-wrap:anywhere}
+.account-feedback[hidden]{display:none}
+.account-feedback[data-state="error"]{border:1px solid #f0b6b6;background:#fff2f2;color:#a52222}
+.account-feedback[data-state="success"]{border:1px solid #a8dda9;background:#effaee;color:#216b2b}
+.form-field [aria-invalid="true"]{border-color:#c93434}
 .account-actions{display:grid;gap:16px;margin-top:4px}
 .account-primary,.account-secondary,.account-google{display:flex;align-items:center;justify-content:center;min-height:44px;width:100%;border-radius:8px;font:inherit;font-weight:700;text-align:center;text-decoration:none}
 .account-primary{border:1px solid #3ecb4e;background:#3ecb4e;color:#fff;cursor:default}
+.account-primary[type="submit"]{cursor:pointer}
+.account-primary[type="submit"]:hover{background:#33b844}
 .account-secondary{border:1px solid #e5f9e1;background:#e5f9e1;color:#33bd43}
 .account-secondary:hover{background:#d9f5d5}
 .account-divider{display:flex;align-items:center;gap:10px;color:#62666f;text-align:center}

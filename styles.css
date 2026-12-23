@@ -46,7 +46,7 @@ img{max-width:100%}
 .catalog-status{color:#555;margin:8px 0 28px}
 .course-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
 .course-card{min-width:0;padding:18px;border:1px solid #eee;border-radius:10px;background:#fff;box-shadow:0 4px 8px #00000012}
-.course-cover{display:block;width:100%;aspect-ratio:310/193;object-fit:cover;border-radius:9px}
+.course-cover{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:9px}
 .course-content{padding-top:16px}
 .course-title{font-size:1.12rem;line-height:1.35;margin:0 0 8px}
 .course-description{color:#666;margin:0 0 16px;line-height:1.5}

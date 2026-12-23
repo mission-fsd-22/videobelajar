@@ -96,3 +96,46 @@ img{max-width:100%}
 }
 @media(min-width:768px) and (max-width:1050px){.footer-main{display:block}.footer-groups{margin-top:36px;gap:24px}.footer-group li{white-space:normal}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
+
+/* Account pages share the public brand and keep their forms independent. */
+.account-main{padding:64px 20px 80px}
+.account-card{width:min(100%,590px);margin:auto;padding:36px;border:1px solid #e9e9ee;border-radius:5px;background:#fff}
+.account-heading{text-align:center;margin-bottom:38px}
+.account-heading h1{font-size:2rem;line-height:1.2;margin:0 0 10px;font-weight:700}
+.account-heading p{font-size:1rem;color:#777;margin:0}
+.account-form{display:grid;gap:20px}
+.form-field{display:grid;gap:6px;min-width:0}
+.form-field label{color:#62666f;font-size:1rem}
+.required-mark{color:#f44336}
+.form-field input,.form-field select{width:100%;height:48px;border:1px solid #dfe0e4;border-radius:6px;background:#fff;color:#222325;padding:0 14px}
+.form-field select{appearance:none;background-image:url('/assets/dropdown-arrow.svg');background-repeat:no-repeat;background-position:right 14px center;background-size:18px;padding-right:42px}
+.password-field{position:relative}
+.password-field input{padding-right:50px}
+.password-field img{position:absolute;right:13px;top:50%;width:24px;height:24px;transform:translateY(-50%);pointer-events:none}
+.phone-field{display:flex;gap:16px;min-width:0}
+.phone-field input{flex:1;min-width:0}
+.phone-code{height:48px;display:flex;align-items:center;gap:10px;flex:0 0 156px;border:1px solid #dfe0e4;border-radius:6px;background:#fff;overflow:hidden}
+.phone-code img:first-child{width:42px;height:46px;padding:10px;background:#f4f4f8;object-fit:contain;border-right:1px solid #dfe0e4}
+.phone-code img:last-child{width:20px;height:20px;margin-left:auto;margin-right:10px}
+.deferred-row{text-align:right;color:#62666f;margin-top:-4px}
+.account-actions{display:grid;gap:16px;margin-top:4px}
+.account-primary,.account-secondary,.account-google{display:flex;align-items:center;justify-content:center;min-height:44px;width:100%;border-radius:8px;font:inherit;font-weight:700;text-align:center;text-decoration:none}
+.account-primary{border:1px solid #3ecb4e;background:#3ecb4e;color:#fff;cursor:default}
+.account-secondary{border:1px solid #e5f9e1;background:#e5f9e1;color:#33bd43}
+.account-secondary:hover{background:#d9f5d5}
+.account-divider{display:flex;align-items:center;gap:10px;color:#62666f;text-align:center}
+.account-divider::before,.account-divider::after{content:"";height:1px;flex:1;background:#ececec}
+.account-google{gap:8px;border:1px solid #e9e9e9;background:#fff;color:#545965;cursor:default}
+.account-google img{width:22px;height:22px}
+@media(max-width:767px){
+  .account-main{padding:28px 20px 36px}
+  .account-card{padding:20px;border-radius:5px}
+  .account-heading{margin-bottom:26px}
+  .account-heading h1{font-size:1.5rem}
+  .account-heading p{font-size:.95rem}
+  .account-form{gap:18px}
+  .phone-field{gap:12px}
+  .phone-code{flex-basis:122px;gap:6px}
+  .phone-code img:first-child{width:38px}
+  .phone-code img:last-child{width:16px;margin-right:6px}
+}

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daftar | videobelajar</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="account-page">
+  <header class="site-header">
+    <div class="header-inner page-width">
+      <a class="brand" href="/" aria-label="videobelajar, Beranda"><img src="/assets/videobelajar-logo.svg" alt="videobelajar" width="215" height="45"></a>
+    </div>
+  </header>
+  <main class="account-main">
+    <section class="account-card" aria-labelledby="account-title">
+      <div class="account-heading">
+        <h1 id="account-title">Pendaftaran Akun</h1>
+        <p>Yuk, daftarkan akunmu sekarang juga!</p>
+      </div>
+      <form id="register-form" class="account-form" autocomplete="on">
+        <div class="form-field">
+          <label for="register-name">Nama Lengkap <span class="required-mark" aria-hidden="true">*</span></label>
+          <input id="register-name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="form-field">
+          <label for="register-email">E-Mail <span class="required-mark" aria-hidden="true">*</span></label>
+          <input id="register-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="form-field">
+          <label for="register-gender">Jenis Kelamin <span class="required-mark" aria-hidden="true">*</span></label>
+          <select id="register-gender" name="gender" required><option value="Wanita" selected>Wanita</option><option value="Pria">Pria</option></select>
+        </div>
+        <div class="form-field">
+          <label for="register-phone">No. Hp <span class="required-mark" aria-hidden="true">*</span></label>
+          <div class="phone-field"><span class="phone-code"><img src="/assets/indonesia-flag.svg" alt="" aria-hidden="true"><span>+62</span><img src="/assets/dropdown-arrow.svg" alt="" aria-hidden="true"></span><input id="register-phone" name="phone" type="tel" autocomplete="tel-national" inputmode="tel" required></div>
+        </div>
+        <div class="form-field">
+          <label for="register-password">Kata Sandi <span class="required-mark" aria-hidden="true">*</span></label>
+          <div class="password-field"><input id="register-password" name="password" type="password" autocomplete="new-password" required><img src="/assets/eye-off-icon.svg" alt="" aria-hidden="true"></div>
+        </div>
+        <div class="form-field">
+          <label for="register-confirmation">Konfirmasi Kata Sandi <span class="required-mark" aria-hidden="true">*</span></label>
+          <div class="password-field"><input id="register-confirmation" name="passwordConfirmation" type="password" autocomplete="new-password" required><img src="/assets/eye-off-icon.svg" alt="" aria-hidden="true"></div>
+        </div>
+        <div class="deferred-row"><span>Lupa Password?</span></div>
+        <div class="account-actions">
+          <button class="account-primary" type="button" aria-disabled="true" title="Daftar tersedia pada tahap berikutnya">Daftar</button>
+          <a class="account-secondary" href="/login">Masuk</a>
+        </div>
+        <div class="account-divider"><span>atau</span></div>
+        <button class="account-google" type="button" aria-disabled="true" title="Daftar dengan Google belum tersedia"><img src="/assets/google-icon.svg" alt="" aria-hidden="true"> Daftar dengan Google</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

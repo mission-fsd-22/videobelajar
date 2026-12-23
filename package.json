@@ -1,0 +1,8 @@
+{
+  "scripts": {
+    "test:m3": "playwright test --config=playwright.config.cjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1"
+  }
+}

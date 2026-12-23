@@ -15,8 +15,8 @@ img{max-width:100%}
 .public-links{display:flex;align-items:center;gap:12px;list-style:none;margin:0;padding:0}
 .public-links[hidden]{display:none}
 .public-links a{display:inline-flex;align-items:center;justify-content:center;min-width:100px;min-height:42px;padding:8px 16px;border-radius:8px;text-decoration:none;font-weight:700}
-.login-link{border:1px solid #3ecb4e;color:#259b36;background:#fff}
-.register-link{background:#3ecb4e;color:#fff}
+.login-link{border:1px solid #3ecb4e;background:#3ecb4e;color:#fff}
+.register-link{border:1px solid #3ecb4e;background:#fff;color:#259b36}
 .public-links a:hover{filter:brightness(.94)}
 .menu-toggle{display:none;border:0;background:transparent;padding:10px;cursor:pointer}
 .main-content{padding-top:64px;padding-bottom:64px}
@@ -35,7 +35,7 @@ img{max-width:100%}
 .catalog-status:empty{display:none}
 .catalog-status{color:#555;margin:8px 0 0}
 .course-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
-.newsletter{min-height:400px;display:grid;place-items:center;margin-top:64px;padding:48px;background-image:url('/assets/newsletter-banner.jpg')}
+.newsletter{min-height:400px;display:grid;place-items:center;margin-top:64px;padding:48px;background-image:url('/assets/CTA_Banner.jpg')}
 .newsletter-content{max-width:540px}
 .eyebrow{color:#d4d4d4;margin:0;font-size:1rem}
 .newsletter h2{font-size:2rem;line-height:1.2;margin:2px 0 12px}

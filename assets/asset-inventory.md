@@ -18,7 +18,7 @@ Sumber: [halaman Design](https://www.figma.com/design/IufFgHHmVZ2380zb1yjjlX/Vid
 
 - [x] Foto latar hero — [hero.jpg](hero.jpg); gambar asli dari layer `411:15673`. Desktop dan mobile memakai komposisi yang sama.
 - [x] Avatar profil header desktop — [profile-avatar.png](profile-avatar.png); dari layer `410:21485` → `Avatar`. Header mobile memakai ikon menu.
-- [x] Foto latar banner newsletter/CTA — [newsletter-banner.jpg](newsletter-banner.jpg); gambar laci arsip yang tampak pada banner desktop dan mobile. Komponen `410:21560` juga memuat sumber gambar surat di tali, tetapi gambar itu tidak tampak sebagai latar banner pada frame desktop.
+- [x] Foto latar banner newsletter/CTA — [CTA_Banner.jpg](CTA_Banner.jpg); gambar surat di tali yang tampak pada banner desktop dan mobile. Komponen `410:21560` memuat beberapa lapisan gambar; [newsletter-banner.jpg](newsletter-banner.jpg) adalah gambar laci arsip yang tidak tampak pada acuan banner.
 - [x] Ikon menu tiga garis — [menu-icon.svg](menu-icon.svg); instance `Dehaze` pada `Nav Mobile` Beranda, layer `473:11038` → `370:15613` → `6594:47652`.
 
 ## Beranda: cover course

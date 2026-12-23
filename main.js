@@ -25,3 +25,7 @@ function syncFooter() {
 }
 wideHeader.addEventListener('change', syncFooter);
 syncFooter();
+
+document.querySelector('.newsletter-form').addEventListener('submit', (event) => {
+  event.preventDefault();
+});

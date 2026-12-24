@@ -1,6 +1,6 @@
 {
   "scripts": {
-    "start": "node server/start.mjs",
+    "start": "node --env-file-if-exists=.env server/start.mjs",
     "format": "prettier --write \"**/*.{js,mjs,cjs,css,html}\"",
     "format:check": "prettier --check \"**/*.{js,mjs,cjs,css,html}\"",
     "lint": "eslint .",

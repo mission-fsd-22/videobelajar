@@ -1,8 +1,14 @@
 {
   "scripts": {
-    "test:m3": "playwright test --config=playwright.config.cjs"
+    "start": "node server/start.mjs",
+    "test:m3": "playwright test --config=playwright.config.cjs",
+    "test:m4-wp11": "node --test tests/m4-wp11.test.mjs"
   },
   "devDependencies": {
-    "@playwright/test": "1.66.1"
+    "@playwright/test": "1.66.1",
+    "selfsigned": "^3.0.1"
+  },
+  "dependencies": {
+    "google-auth-library": "^10.5.0"
   }
 }

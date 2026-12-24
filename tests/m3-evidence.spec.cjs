@@ -14,7 +14,12 @@ const user = { name: 'Demo Siswa', email: 'm3@example.test', gender: 'Wanita', p
 const viewports = { desktop: { width: 1440, height: 900 }, mobile: { width: 390, height: 844 } };
 
 test('M3-WP05 same-origin evidence', async ({ browser }) => {
-  const server = await (await import('./serve.mjs')).startServer();
+  const server = process.env.M4_WP11_SERVER === '1'
+    ? (await (await import('../server/app.mjs')).createAppServer({
+      clientId: 'controlled-client.example.test',
+      verifyCredential: async () => { throw new Error('No Google credential in M3 regression'); },
+    }).listen({ port: Number(process.env.M3_PORT || 4173) })).server
+    : await (await import('./serve.mjs')).startServer();
   mkdirSync(output, { recursive: true });
   const report = {
     ticket: 'M3-WP05', codeCommit: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(),

@@ -1,9 +1,16 @@
 import { markerKey, readAccount } from '/demo-state.js';
+import { setupAccountAuth } from '/account-auth.js';
 
 const form = document.querySelector('#login-form');
 const feedback = document.querySelector('#login-feedback');
 const emailField = form.elements.email;
 const passwordField = form.elements.password;
+const auth = setupAccountAuth({
+  form,
+  container: document.querySelector('#google-control'),
+  feedback: document.querySelector('#auth-feedback'),
+  label: 'signin_with',
+});
 
 function showError(message, field) {
   feedback.textContent = message;
@@ -15,7 +22,7 @@ function showError(message, field) {
   }
 }
 
-form.addEventListener('input', event => {
+form.addEventListener('input', (event) => {
   if (event.target !== emailField && event.target !== passwordField) return;
   event.target.removeAttribute('aria-invalid');
   event.target.removeAttribute('aria-describedby');
@@ -23,8 +30,9 @@ form.addEventListener('input', event => {
   feedback.hidden = true;
 });
 
-form.addEventListener('submit', event => {
+form.addEventListener('submit', async (event) => {
   event.preventDefault();
+  if (!(await auth.guard())) return;
   feedback.textContent = '';
   feedback.hidden = true;
   for (const field of [emailField, passwordField]) {

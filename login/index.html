@@ -1,43 +1,74 @@
 <!doctype html>
 <html lang="id">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Masuk | videobelajar</title>
-  <link rel="stylesheet" href="/styles.css">
-  <script src="/login/login.js" type="module"></script>
-</head>
-<body class="account-page login-page">
-  <header class="site-header">
-    <div class="header-inner page-width">
-      <a class="brand" href="/" aria-label="videobelajar, Beranda"><img src="/assets/videobelajar-logo.svg" alt="videobelajar" width="215" height="45"></a>
-    </div>
-  </header>
-  <main class="account-main">
-    <section class="account-card" aria-labelledby="account-title">
-      <div class="account-heading">
-        <h1 id="account-title">Masuk ke Akun</h1>
-        <p>Yuk, lanjutin belajarmu di videobelajar.</p>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Masuk | videobelajar</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/login/login.js" type="module"></script>
+  </head>
+  <body class="account-page login-page">
+    <header class="site-header">
+      <div class="header-inner page-width">
+        <a class="brand" href="/" aria-label="videobelajar, Beranda"
+          ><img src="/assets/videobelajar-logo.svg" alt="videobelajar" width="215" height="45"
+        /></a>
       </div>
-      <form id="login-form" class="account-form" autocomplete="on" novalidate>
-        <div class="form-field">
-          <label for="login-email">E-Mail <span class="required-mark" aria-hidden="true">*</span></label>
-          <input id="login-email" name="email" type="email" autocomplete="email" required>
+    </header>
+    <main class="account-main">
+      <section class="account-card" aria-labelledby="account-title">
+        <div class="account-heading">
+          <h1 id="account-title">Masuk ke Akun</h1>
+          <p>Yuk, lanjutin belajarmu di videobelajar.</p>
         </div>
-        <div class="form-field">
-          <label for="login-password">Kata Sandi <span class="required-mark" aria-hidden="true">*</span></label>
-          <div class="password-field"><input id="login-password" name="password" type="password" autocomplete="current-password" required><img src="/assets/eye-off-icon.svg" alt="" aria-hidden="true"></div>
-        </div>
-        <div class="deferred-row"><span>Lupa Password?</span></div>
-        <p id="login-feedback" class="account-feedback" data-state="error" role="status" aria-live="polite" hidden></p>
-        <div class="account-actions">
-          <button class="account-primary" type="submit">Masuk</button>
-          <a class="account-secondary" href="/register">Daftar</a>
-        </div>
-        <div class="account-divider"><span>atau</span></div>
-        <button class="account-google" type="button" aria-disabled="true" title="Masuk dengan Google belum tersedia"><img src="/assets/google-icon.svg" alt="" aria-hidden="true"> Masuk dengan Google</button>
-      </form>
-    </section>
-  </main>
-</body>
+        <p id="signed-in-route" class="account-feedback" role="status" hidden></p>
+        <a class="account-secondary signed-in-link" href="/">Buka Beranda untuk Logout</a>
+        <form id="login-form" class="account-form" autocomplete="on" novalidate>
+          <div class="form-field">
+            <label for="login-email"
+              >E-Mail <span class="required-mark" aria-hidden="true">*</span></label
+            >
+            <input id="login-email" name="email" type="email" autocomplete="email" required />
+          </div>
+          <div class="form-field">
+            <label for="login-password"
+              >Kata Sandi <span class="required-mark" aria-hidden="true">*</span></label
+            >
+            <div class="password-field">
+              <input
+                id="login-password"
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                required
+              /><img src="/assets/eye-off-icon.svg" alt="" aria-hidden="true" />
+            </div>
+          </div>
+          <div class="deferred-row"><span>Lupa Password?</span></div>
+          <p
+            id="login-feedback"
+            class="account-feedback"
+            data-state="error"
+            role="status"
+            aria-live="polite"
+            hidden
+          ></p>
+          <div class="account-actions">
+            <button class="account-primary" type="submit">Masuk</button>
+            <a class="account-secondary" href="/register">Daftar</a>
+          </div>
+          <div class="account-divider"><span>atau</span></div>
+          <div class="google-control" id="google-control" aria-label="Masuk dengan Google"></div>
+          <p
+            id="auth-feedback"
+            class="account-feedback"
+            role="status"
+            aria-live="polite"
+            hidden
+          ></p>
+          <button id="auth-retry" class="auth-retry" type="button" hidden>Coba lagi</button>
+        </form>
+      </section>
+    </main>
+  </body>
 </html>

@@ -1,0 +1,9 @@
+node_modules/
+test-results/
+.agents/
+.atlas/
+demo-state.js
+playwright.config.cjs
+server/start.mjs
+tests/m4-wp11.test.mjs
+tests/serve.mjs

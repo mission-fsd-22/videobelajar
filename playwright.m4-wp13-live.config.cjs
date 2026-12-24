@@ -6,5 +6,5 @@ module.exports = defineConfig({
   timeout: 12 * 60 * 1000,
   workers: 1,
   reporter: [['list']],
-  use: { browserName: 'chromium', channel: 'chrome', headless: false },
+  use: { browserName: 'firefox', headless: false },
 });

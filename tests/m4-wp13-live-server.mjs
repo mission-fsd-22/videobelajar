@@ -123,8 +123,7 @@ async function signInFlow(entryRoute, viewport) {
     logout: logoutIndex > sessionIndex,
     sessionAfterLogout: publicSessionIndex > logoutIndex,
   };
-  run.browserVersion =
-    events.find((event) => event.scenarioId === scenarioId)?.browserVersion || null;
+  run.browserVersion = timeline.find((event) => event.browserVersion)?.browserVersion || null;
   run.result =
     Object.values(run.requestOutcome).every(Boolean) &&
     run.officialGisObserved &&
@@ -156,18 +155,31 @@ async function cancelFlow() {
 }
 
 async function resourceInventory() {
-  const hosts = (
+  const hostnames = async (kind) => {
+    const hosts = (await terminal.question(`Observed ${kind} hostnames, separated by spaces: `))
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean);
+    if (hosts.some((hostName) => !/^[a-z0-9.-]+$/i.test(hostName)))
+      throw new Error('Resource inventory accepts hostnames only, without paths or query strings');
+    return hosts;
+  };
+  const coopHeader = (
     await terminal.question(
-      'Observed GIS script/frame/connect hostnames only, separated by spaces: ',
+      'Observed Cross-Origin-Opener-Policy header (absent, unsafe-none, same-origin, same-origin-allow-popups, other): ',
+    )
+  ).trim();
+  if (
+    !['absent', 'unsafe-none', 'same-origin', 'same-origin-allow-popups', 'other'].includes(
+      coopHeader,
     )
   )
-    .trim()
-    .split(/\s+/)
-    .filter(Boolean);
-  if (hosts.some((hostName) => !/^[a-z0-9.-]+$/i.test(hostName)))
-    throw new Error('Resource inventory accepts hostnames only, without paths or query strings');
+    throw new Error('Select one COOP header observation');
   return {
-    hosts,
+    scriptHosts: await hostnames('GIS script'),
+    frameHosts: await hostnames('GIS frame'),
+    connectHosts: await hostnames('GIS connect'),
+    coopHeader,
     popupObserved: await yes('Did the Google flow open a popup?'),
     coopWarningObserved: await yes('Did Firefox report a COOP warning?'),
     consoleErrorObserved: await yes('Did Firefox report a GIS console error?'),
@@ -187,7 +199,10 @@ try {
 } finally {
   activeScenario = null;
   const result =
-    runs.length === 3 && runs.every((run) => run.result === 'pass') && inventory?.hosts.length
+    runs.length === 3 &&
+    runs.every((run) => run.result === 'pass') &&
+    inventory?.scriptHosts.length &&
+    inventory?.frameHosts.length
       ? 'pass'
       : 'fail';
   writeFileSync(

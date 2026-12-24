@@ -9,6 +9,8 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const output = path.resolve(process.env.M4_WP13_LIVE_OUTPUT || 'test-results/m4-wp13-live');
+const flow = process.env.M4_WP13_FLOW || 'all';
+if (!['all', 'cancel'].includes(flow)) throw new Error('M4_WP13_FLOW must be all or cancel');
 const eventPath = path.join(output, 'real-google-events.jsonl');
 const port = Number(process.env.APP_PORT || 3000);
 const protocol = process.env.TLS_KEY_FILE && process.env.TLS_CERT_FILE ? 'https' : 'http';
@@ -141,16 +143,30 @@ async function cancelFlow() {
   const run = { scenarioId, entryRoute: '/login/', testKind: 'real-google' };
   runs.push(run);
   await terminal.question(
-    `Open ${origin}/login/ in a fresh regular Firefox session. Press Enter before opening Google.`,
+    `Open ${origin}/login/ in a fresh Firefox private window. Confirm Public, then press Enter before opening Google.`,
+  );
+  run.publicBeforeCancel = await yes(
+    'Was the page Public with no Google avatar before opening Google?',
   );
   activeScenario = scenarioId;
-  await terminal.question('Cancel the chooser and reload. Press Enter when done.');
+  await terminal.question(
+    'Choose Other account, cancel without selecting an account, then reload. Press Enter when done.',
+  );
   activeScenario = null;
   run.publicAfterCancel = await yes('Did the browser remain Public with no Google avatar?');
   run.requestOutcome = {
     noSuccessfulGooglePost: !observed(scenarioId, 'POST', '/api/auth/google', 200),
   };
-  run.result = run.publicAfterCancel && run.requestOutcome.noSuccessfulGooglePost ? 'pass' : 'fail';
+  run.browserVersion =
+    events.find((event) => event.scenarioId === scenarioId && event.browserVersion)
+      ?.browserVersion || null;
+  run.result =
+    run.publicBeforeCancel &&
+    run.publicAfterCancel &&
+    run.requestOutcome.noSuccessfulGooglePost &&
+    run.browserVersion
+      ? 'pass'
+      : 'fail';
   console.log(`${scenarioId}: ${run.result}`);
 }
 
@@ -192,22 +208,23 @@ console.log(
 );
 let inventory = null;
 try {
-  await signInFlow('/login/', 'desktop 1440x900');
-  await signInFlow('/register/', 'mobile 390x844');
+  if (flow === 'all') {
+    await signInFlow('/login/', 'desktop 1440x900');
+    await signInFlow('/register/', 'mobile 390x844');
+  }
   await cancelFlow();
-  inventory = await resourceInventory();
+  if (flow === 'all') inventory = await resourceInventory();
 } finally {
   activeScenario = null;
   const result =
-    runs.length === 3 &&
+    runs.length === (flow === 'all' ? 3 : 1) &&
     runs.every((run) => run.result === 'pass') &&
-    inventory?.scriptHosts.length &&
-    inventory?.frameHosts.length
+    (flow === 'cancel' || (inventory?.scriptHosts.length && inventory?.frameHosts.length))
       ? 'pass'
       : 'fail';
   writeFileSync(
     path.join(output, 'run.json'),
-    `${JSON.stringify({ ticket: 'M4-WP13', codeCommit, origin, nodeVersion: process.version, playwrightVersion: JSON.parse(execFileSync('node', ['-p', "JSON.stringify(require('@playwright/test/package.json').version)"], { cwd: root, encoding: 'utf8' })), googleLibraryVersion: JSON.parse(execFileSync('node', ['-p', "JSON.stringify(require('google-auth-library/package.json').version)"], { cwd: root, encoding: 'utf8' })), result, runs, resourceInventory: inventory, eventPath: 'real-google-events.jsonl' }, null, 2)}\n`,
+    `${JSON.stringify({ ticket: 'M4-WP13', flow, codeCommit, origin, nodeVersion: process.version, playwrightVersion: JSON.parse(execFileSync('node', ['-p', "JSON.stringify(require('@playwright/test/package.json').version)"], { cwd: root, encoding: 'utf8' })), googleLibraryVersion: JSON.parse(execFileSync('node', ['-p', "JSON.stringify(require('google-auth-library/package.json').version)"], { cwd: root, encoding: 'utf8' })), result, runs, resourceInventory: inventory, eventPath: 'real-google-events.jsonl' }, null, 2)}\n`,
   );
   terminal.close();
   console.log(`WP-13 live result: ${result}; evidence: ${output}`);

@@ -9,7 +9,7 @@
     "test:m4-wp11": "node --test tests/m4-wp11.test.mjs",
     "test:m4-wp12": "playwright test --config=playwright.m4.config.cjs",
     "test:m4-wp13": "playwright test --config=playwright.m4-wp13.config.cjs",
-    "test:m4-wp13:live": "playwright test --config=playwright.m4-wp13-live.config.cjs"
+    "test:m4-wp13:live": "node --env-file-if-exists=.env tests/m4-wp13-live-server.mjs"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

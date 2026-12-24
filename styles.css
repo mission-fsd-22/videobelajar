@@ -900,6 +900,8 @@ img {
   display: flex;
   justify-content: center;
   min-height: 44px;
+  min-width: 0;
+  max-width: 100%;
   width: 100%;
 }
 .auth-retry {

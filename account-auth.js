@@ -43,14 +43,23 @@ export async function mountGoogleControl({ clientId, container, onCredential, on
       },
       ux_mode: 'popup',
     });
-    container.replaceChildren();
-    gis.renderButton(container, {
-      type: 'standard',
-      theme: 'outline',
-      size: 'large',
-      text: label,
-      width: Math.min(container.clientWidth || 320, 400),
-    });
+    let renderedWidth = 0;
+    function render(width) {
+      const nextWidth = Math.min(Math.round(width), 400);
+      if (!nextWidth || nextWidth === renderedWidth) return;
+      const hadFocus = container.contains(document.activeElement);
+      container.replaceChildren();
+      gis.renderButton(container, {
+        type: 'standard',
+        theme: 'outline',
+        size: 'large',
+        text: label,
+        width: nextWidth,
+      });
+      renderedWidth = nextWidth;
+      if (hadFocus) container.querySelector('[role="button"], button, [tabindex]')?.focus();
+    }
+    render(container.clientWidth || 320);
     if (!container.firstElementChild)
       await new Promise((resolve, reject) => {
         const observer = new MutationObserver(() => {
@@ -66,6 +75,17 @@ export async function mountGoogleControl({ clientId, container, onCredential, on
         }, 5000);
         observer.observe(container, { childList: true });
       });
+    const observer = new ResizeObserver(([entry]) => {
+      if (!entry.contentRect.width) return;
+      try {
+        render(entry.contentRect.width);
+      } catch {
+        observer.disconnect();
+        onError('Google belum dapat dimuat. Coba lagi.');
+      }
+    });
+    observer.observe(container);
+    return () => observer.disconnect();
   } catch {
     onError('Google belum dapat dimuat. Coba lagi.');
     throw new Error('gis');
@@ -77,6 +97,7 @@ export function setupAccountAuth({ form, container, feedback, label }) {
   const submit = form.querySelector('[type="submit"]');
   let pending = false;
   let ready = false;
+  let stopGoogleControl;
 
   function message(value, state = 'error') {
     feedback.textContent = value;
@@ -131,6 +152,8 @@ export function setupAccountAuth({ form, container, feedback, label }) {
   }
 
   async function start() {
+    stopGoogleControl?.();
+    stopGoogleControl = undefined;
     retry.hidden = true;
     submit.disabled = true;
     container.replaceChildren();
@@ -141,7 +164,7 @@ export function setupAccountAuth({ form, container, feedback, label }) {
       if (!response.ok) throw new Error('config');
       const config = await response.json();
       if (typeof config.clientId !== 'string' || !config.clientId.trim()) throw new Error('config');
-      await mountGoogleControl({
+      stopGoogleControl = await mountGoogleControl({
         clientId: config.clientId,
         container,
         onCredential: credential,

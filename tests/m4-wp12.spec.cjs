@@ -63,7 +63,7 @@ test('WP-12 browser session paths', async ({ browser }) => {
     await context.route('https://accounts.google.com/gsi/client', (route) =>
       route.fulfill({
         contentType: 'text/javascript',
-        body: `window.google={accounts:{id:{initialize(config){window.__gisCallback=config.callback},renderButton(node){const button=document.createElement('button');button.type='button';button.textContent='Google';node.append(button)}}}};`,
+        body: `window.google={accounts:{id:{initialize(config){window.__gisCallback=config.callback},renderButton(node,options){const button=document.createElement('button');button.type='button';button.textContent='Google';button.style.width=options.width+'px';node.append(button)}}}};`,
       }),
     );
     const page = await context.newPage();
@@ -102,6 +102,26 @@ test('WP-12 browser session paths', async ({ browser }) => {
           page,
           `${route === '/login/' ? 'login' : 'register'}-google-${viewport.width}`,
         );
+        const otherViewport = viewport.width === desktop.width ? mobile : desktop;
+        const button = page.locator('#google-control button');
+        await button.focus();
+        for (const size of [otherViewport, viewport]) {
+          await page.setViewportSize(size);
+          await expect
+            .poll(() =>
+              page.evaluate(() => {
+                const control = document.querySelector('#google-control');
+                const rendered = control.querySelector('button');
+                return (
+                  Math.round(rendered.getBoundingClientRect().width) ===
+                    Math.min(control.clientWidth, 400) &&
+                  document.documentElement.scrollWidth <= document.documentElement.clientWidth
+                );
+              }),
+            )
+            .toBe(true);
+          await expect(button).toBeFocused();
+        }
         await page.evaluate(() => window.__gisCallback({ credential: 'accepted-credential' }));
         await expect(page).toHaveURL(origin + '/');
         await expect(page.locator('#demo-avatar')).toBeVisible();

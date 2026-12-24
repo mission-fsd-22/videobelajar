@@ -8,7 +8,8 @@
     "test:m3": "playwright test --config=playwright.config.cjs",
     "test:m4-wp11": "node --test tests/m4-wp11.test.mjs",
     "test:m4-wp12": "playwright test --config=playwright.m4.config.cjs",
-    "test:m4-wp13": "playwright test --config=playwright.m4-wp13.config.cjs"
+    "test:m4-wp13": "playwright test --config=playwright.m4-wp13.config.cjs",
+    "test:m4-wp13:live": "playwright test --config=playwright.m4-wp13-live.config.cjs"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

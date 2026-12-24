@@ -13,7 +13,12 @@ export default [
     languageOptions: { globals: globals.node },
   },
   {
-    files: ['tests/m3-evidence.spec.cjs', 'tests/m4-wp12.spec.cjs', 'tests/m4-wp13.spec.cjs'],
+    files: [
+      'tests/m3-evidence.spec.cjs',
+      'tests/m4-wp12.spec.cjs',
+      'tests/m4-wp13.spec.cjs',
+      'tests/m4-wp13-live.spec.cjs',
+    ],
     languageOptions: { globals: globals.browser },
   },
 ];

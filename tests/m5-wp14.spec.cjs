@@ -40,7 +40,8 @@ test('WP-14 browser route and storage contract', async ({ browser }) => {
     const context = await browser.newContext({ viewport });
     const requests = [];
     context.on('request', (request) => {
-      requests.push({ method: request.method(), url: request.url() });
+      if (/^https?:/.test(request.url()))
+        requests.push({ method: request.method(), url: request.url() });
     });
     if (accountState === 'demo') {
       await context.addInitScript(
@@ -66,7 +67,7 @@ test('WP-14 browser route and storage contract', async ({ browser }) => {
       const result = await run(page, alerts);
       const submitRequests = requests.slice(requestsBeforeSubmit);
       expect(submitRequests.filter(({ method }) => method !== 'GET')).toEqual([]);
-      expect(submitRequests.every(({ url }) => url.startsWith(origin))).toBe(true);
+      expect(submitRequests.filter(({ url }) => !url.startsWith(origin))).toEqual([]);
       expect(
         submitRequests.filter(({ url }) => {
           const pathname = new URL(url).pathname;

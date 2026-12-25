@@ -137,6 +137,13 @@ test('WP-19 production pages share header and preserve controls at both viewport
           } else await expect(page.locator('#public-links')).toBeVisible();
           const stored = await page.evaluate(() => Object.keys(localStorage));
           expect(stored).toEqual([]);
+          await page.locator('.login-link').click();
+          await expect(page).toHaveURL(origin + '/login/');
+          await page.goto(origin + '/missing-page');
+          if (viewportName === 'mobile') await page.locator('.menu-toggle').click();
+          await page.locator('.register-link').click();
+          await expect(page).toHaveURL(origin + '/register/');
+          await page.goto(origin + '/missing-page');
         } else await expect(page.locator('#demo-avatar')).toBeVisible();
         await page.locator('.error-action').click();
         await expect(page).toHaveURL(origin + '/beranda');

@@ -190,11 +190,11 @@ test('WP-15 live category, interaction, failure, and account contract', async ({
             await expect(page.locator('.login-link')).toHaveAttribute('href', '/login');
             await expect(page.locator('.register-link')).toHaveAttribute('href', '/register');
             await page.locator('.login-link').click();
-            await expect(page).toHaveURL(origin + '/login');
+            await expect(page).toHaveURL(origin + '/login/');
             await page.goto(origin + '/');
             if (viewport.width < 768) await page.locator('.menu-toggle').click();
             await page.locator('.register-link').click();
-            await expect(page).toHaveURL(origin + '/register');
+            await expect(page).toHaveURL(origin + '/register/');
           } else {
             await page.locator('#demo-avatar').click();
             await expect(page.locator('#logout-button')).toBeVisible();

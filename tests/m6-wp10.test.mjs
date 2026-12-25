@@ -1,9 +1,14 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
 import test from 'node:test';
 import { createAppServer } from '../server/app.mjs';
 import { documentCsp } from '../server/csp.mjs';
 
 test('the local server enforces CSP on document responses without changing other response types', async () => {
+  const output = path.resolve(process.env.M6_WP10_HTTP_OUTPUT || 'test-results/m6-wp10-http');
+  const codeCommit = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
   const { server, origin } = await createAppServer({
     clientId: 'controlled-client.example.test',
     verifyCredential: async () => null,
@@ -12,9 +17,10 @@ test('the local server enforces CSP on document responses without changing other
       if (pathname === '/controlled-502') return 502;
     },
   }).listen({ port: 0 });
+  const matrix = [];
   const request = async (route, method = 'GET') => {
     const response = await fetch(origin + route, { method, redirect: 'manual' });
-    return {
+    const result = {
       status: response.status,
       location: response.headers.get('location'),
       type: response.headers.get('content-type'),
@@ -22,6 +28,21 @@ test('the local server enforces CSP on document responses without changing other
       reportOnly: response.headers.get('content-security-policy-report-only'),
       body: await response.text(),
     };
+    matrix.push({
+      codeCommit,
+      headerSource: 'server',
+      origin,
+      route,
+      method,
+      status: result.status,
+      location: result.location,
+      contentType: result.type,
+      policy: result.csp,
+      reportOnly: result.reportOnly,
+      bodyBytes: Buffer.byteLength(result.body),
+      sharedHeader: result.body.includes('class="site-header"'),
+    });
+    return result;
   };
   try {
     for (const [route, status] of [
@@ -64,6 +85,8 @@ test('the local server enforces CSP on document responses without changing other
       assert.equal(result.csp, null, route);
     }
   } finally {
+    mkdirSync(output, { recursive: true });
+    writeFileSync(path.join(output, 'matrix.json'), `${JSON.stringify(matrix, null, 2)}\n`);
     await new Promise((resolve) => server.close(resolve));
   }
 });

@@ -126,34 +126,42 @@ test('WP-14 browser route and storage contract', async ({ browser }) => {
         { width: 1440, height: 900 },
         { width: 390, height: 844 },
       ]) {
-        const method = viewport.width === 1440 ? 'Subscribe' : 'Enter';
-        const id = `${accountState}-${viewport.width}-${method.toLowerCase()}`;
-        await scenario(id, accountState, viewport, method, async (page, alerts) => {
-          expect(await page.evaluate((key) => localStorage.getItem(key), newsletterKey)).toBeNull();
-          await submit(page, method, `${id}@example.test`);
-          expect(alerts).toEqual([success]);
-          const first = await page.evaluate(
-            (key) => JSON.parse(localStorage.getItem(key)),
-            newsletterKey,
-          );
-          expect(first).toEqual([`${id}@example.test`]);
-          const successScreenshot = `${id}-success.png`;
-          await page.screenshot({ path: path.join(output, successScreenshot), fullPage: true });
-          await page.reload();
-          await expect(headerControl(page, accountState, viewport)).toBeVisible();
-          await expect(page.locator('.course-card')).toHaveCount(9);
-          const reloaded = await page.evaluate(
-            (key) => JSON.parse(localStorage.getItem(key)),
-            newsletterKey,
-          );
-          expect(reloaded).toEqual(first);
-          await submit(page, method, `${id.toUpperCase()}@EXAMPLE.TEST`);
-          expect(alerts).toEqual([success, duplicate]);
-          expect(
-            await page.evaluate((key) => JSON.parse(localStorage.getItem(key)), newsletterKey),
-          ).toEqual(first);
-          return { first, reloaded, retryUnchanged: true, extraEvidencePaths: [successScreenshot] };
-        });
+        for (const method of ['Subscribe', 'Enter']) {
+          const id = `${accountState}-${viewport.width}-${method.toLowerCase()}`;
+          await scenario(id, accountState, viewport, method, async (page, alerts) => {
+            expect(
+              await page.evaluate((key) => localStorage.getItem(key), newsletterKey),
+            ).toBeNull();
+            await submit(page, method, `${id}@example.test`);
+            expect(alerts).toEqual([success]);
+            const first = await page.evaluate(
+              (key) => JSON.parse(localStorage.getItem(key)),
+              newsletterKey,
+            );
+            expect(first).toEqual([`${id}@example.test`]);
+            const successScreenshot = `${id}-success.png`;
+            await page.screenshot({ path: path.join(output, successScreenshot), fullPage: true });
+            await page.reload();
+            await expect(headerControl(page, accountState, viewport)).toBeVisible();
+            await expect(page.locator('.course-card')).toHaveCount(9);
+            const reloaded = await page.evaluate(
+              (key) => JSON.parse(localStorage.getItem(key)),
+              newsletterKey,
+            );
+            expect(reloaded).toEqual(first);
+            await submit(page, method, `${id.toUpperCase()}@EXAMPLE.TEST`);
+            expect(alerts).toEqual([success, duplicate]);
+            expect(
+              await page.evaluate((key) => JSON.parse(localStorage.getItem(key)), newsletterKey),
+            ).toEqual(first);
+            return {
+              first,
+              reloaded,
+              retryUnchanged: true,
+              extraEvidencePaths: [successScreenshot],
+            };
+          });
+        }
       }
     }
     await scenario(

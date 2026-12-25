@@ -40,8 +40,7 @@ test('WP-14 browser route and storage contract', async ({ browser }) => {
     const context = await browser.newContext({ viewport });
     const requests = [];
     context.on('request', (request) => {
-      if (request.url().startsWith(origin))
-        requests.push({ method: request.method(), path: new URL(request.url()).pathname });
+      requests.push({ method: request.method(), url: request.url() });
     });
     if (accountState === 'demo') {
       await context.addInitScript(
@@ -67,6 +66,13 @@ test('WP-14 browser route and storage contract', async ({ browser }) => {
       const result = await run(page, alerts);
       const submitRequests = requests.slice(requestsBeforeSubmit);
       expect(submitRequests.filter(({ method }) => method !== 'GET')).toEqual([]);
+      expect(submitRequests.every(({ url }) => url.startsWith(origin))).toBe(true);
+      expect(
+        submitRequests.filter(({ url }) => {
+          const pathname = new URL(url).pathname;
+          return pathname.startsWith('/api/') && pathname !== '/api/session';
+        }),
+      ).toEqual([]);
       const storageAfter = await page.evaluate((key) => localStorage.getItem(key), newsletterKey);
       const demoStorage = await page.evaluate(
         ([account, marker]) => ({

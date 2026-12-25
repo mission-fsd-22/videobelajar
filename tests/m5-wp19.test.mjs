@@ -26,7 +26,7 @@ test('production handler keeps document, API, asset and started-response boundar
     clientId: 'controlled-client.example.test',
     verifyCredential: async () => null,
     documentFault: ({ pathname, response }) => {
-      if (pathname === '/controlled-500') return 500;
+      if (pathname === '/controlled-500') throw new Error('private fault detail');
       if (pathname === '/controlled-502') return 502;
       if (pathname === '/post-start') {
         response.writeHead(503, { 'content-type': 'text/plain' });

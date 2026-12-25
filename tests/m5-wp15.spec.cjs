@@ -132,7 +132,37 @@ test('WP-15 live category, interaction, failure, and account contract', async ({
             'semua-kelas',
           );
 
-          await page.locator('#category-toggle').click();
+          const toggle = page.locator('#category-toggle');
+          const nextSelector =
+            accountState === 'demo'
+              ? '#demo-avatar'
+              : viewport.width < 768
+                ? '.menu-toggle'
+                : '.login-link';
+          const nextControl = page.locator(nextSelector);
+          const toggleBox = await toggle.boundingBox();
+          const nextBox = await nextControl.boundingBox();
+          expect(toggleBox.x).toBeLessThan(nextBox.x);
+          expect(
+            await toggle.evaluate(
+              (node, selector) =>
+                Boolean(
+                  node
+                    .closest('.header-category')
+                    .compareDocumentPosition(globalThis.document.querySelector(selector)) &
+                  globalThis.Node.DOCUMENT_POSITION_FOLLOWING,
+                ),
+              nextSelector,
+            ),
+          ).toBe(true);
+          await toggle.hover();
+          await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+          await page.locator('#category-dropdown .category-choice').first().hover();
+          await expect(page.locator('#category-dropdown')).toBeVisible();
+          await page.locator('.brand').hover();
+          await expect(page.locator('#category-dropdown')).toBeHidden();
+          await toggle.click();
+          await expect(page.locator('#category-dropdown')).toBeVisible();
           await expect(page.locator('#category-toggle')).toHaveAttribute('aria-expanded', 'true');
           await expect(
             page.locator('#category-dropdown .category-choice[aria-current="true"]'),

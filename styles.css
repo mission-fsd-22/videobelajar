@@ -87,7 +87,7 @@ img {
 .category-dropdown {
   position: absolute;
   z-index: 11;
-  top: calc(100% + 8px);
+  top: 100%;
   right: 0;
   width: max-content;
   min-width: 156px;

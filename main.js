@@ -230,16 +230,44 @@ detail.addEventListener('cancel', (event) => {
   closeCourseDetail();
 });
 function closeCategoryDropdown(returnFocus = false) {
+  openedByHover = false;
   categoryDropdown.hidden = true;
   categoryToggle.setAttribute('aria-expanded', 'false');
   if (returnFocus) categoryToggle.focus();
 }
 
+let openedByHover = false;
+
+function openCategoryDropdown() {
+  categoryDropdown.hidden = false;
+  categoryToggle.setAttribute('aria-expanded', 'true');
+}
+
+headerCategory.addEventListener('pointerenter', (event) => {
+  if (event.pointerType !== 'mouse' || !matchMedia('(hover: hover)').matches) return;
+  if (categoryDropdown.hidden) {
+    openedByHover = true;
+    openCategoryDropdown();
+  }
+});
+
+headerCategory.addEventListener('pointerleave', (event) => {
+  if (event.pointerType !== 'mouse') return;
+  if (!categoryDropdown.contains(document.activeElement)) closeCategoryDropdown();
+});
+
 categoryToggle.addEventListener('click', () => {
-  const opening = categoryDropdown.hidden;
-  categoryDropdown.hidden = !opening;
-  categoryToggle.setAttribute('aria-expanded', String(opening));
-  if (opening) categoryDropdown.querySelector('button[aria-current="true"]')?.focus();
+  if (!categoryDropdown.hidden && !openedByHover) {
+    closeCategoryDropdown();
+    return;
+  }
+  openedByHover = false;
+  openCategoryDropdown();
+  categoryDropdown.querySelector('button[aria-current="true"]')?.focus();
+});
+
+headerCategory.addEventListener('focusout', (event) => {
+  if (event.relatedTarget && !headerCategory.contains(event.relatedTarget)) closeCategoryDropdown();
 });
 
 document.addEventListener('keydown', (event) => {

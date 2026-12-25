@@ -157,6 +157,10 @@ test('WP-15 live category, interaction, failure, and account contract', async ({
           ).toBe(true);
           await toggle.hover();
           await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+          await page.screenshot({
+            path: path.join(output, `${accountState}-${viewport.width}-header-hover-open.png`),
+            fullPage: false,
+          });
           await page.locator('#category-dropdown .category-choice').first().hover();
           await expect(page.locator('#category-dropdown')).toBeVisible();
           await page.locator('.brand').hover();

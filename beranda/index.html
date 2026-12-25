@@ -8,62 +8,11 @@
     <link rel="preload" href="/assets/hero.jpg" as="image" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/beranda/beranda.css" />
+    <script src="/header.js" type="module"></script>
     <script src="/beranda/beranda.js" type="module"></script>
   </head>
   <body>
-    <header class="site-header">
-      <div class="header-inner page-width">
-        <a class="brand" href="/beranda" aria-label="videobelajar, Beranda" aria-current="page"
-          ><img src="/assets/videobelajar-logo.svg" alt="videobelajar" width="215" height="45"
-        /></a>
-        <nav class="public-nav" aria-label="Navigasi utama">
-          <div class="header-category" id="header-category" hidden>
-            <button
-              id="category-toggle"
-              type="button"
-              aria-controls="category-dropdown"
-              aria-expanded="false"
-            >
-              Kategori
-            </button>
-            <div
-              id="category-dropdown"
-              class="category-dropdown"
-              aria-label="Kategori course"
-              hidden
-            ></div>
-          </div>
-          <button
-            class="menu-toggle"
-            type="button"
-            aria-label="Buka menu"
-            aria-controls="public-links"
-            aria-expanded="false"
-          >
-            <img src="/assets/menu-icon.svg" alt="" width="24" height="24" />
-          </button>
-          <ul class="public-links" id="public-links" hidden>
-            <li><a class="login-link" href="/login">Login</a></li>
-            <li><a class="register-link" href="/register">Register</a></li>
-          </ul>
-          <button
-            class="demo-avatar"
-            id="demo-avatar"
-            type="button"
-            aria-label="Buka menu akun"
-            aria-controls="account-dropdown"
-            aria-expanded="false"
-            hidden
-          >
-            <img src="/assets/profile-avatar.png" alt="" />
-          </button>
-          <div id="account-dropdown" class="account-dropdown" hidden>
-            <button id="logout-button" type="button">Logout</button>
-          </div>
-        </nav>
-      </div>
-      <p id="session-feedback" class="session-feedback" role="status" aria-live="polite" hidden></p>
-    </header>
+    <!-- shared-header -->
 
     <main>
       <div class="main-content page-width">

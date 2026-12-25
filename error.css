@@ -1,0 +1,44 @@
+.error-main {
+  min-height: calc(100vh - 80px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding-block: 64px;
+  max-width: 760px;
+}
+.error-code {
+  margin: 0 0 12px;
+  color: #3ecb4e;
+  font-size: clamp(4rem, 12vw, 7rem);
+  font-weight: 800;
+  line-height: 1;
+}
+.error-main h1 {
+  margin: 0 0 16px;
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  line-height: 1.2;
+}
+.error-main > p:not(.error-code) {
+  max-width: 56ch;
+  margin: 0 0 32px;
+  color: #626262;
+  font-size: 1.1rem;
+}
+.error-action {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  padding: 10px 22px;
+  border-radius: 8px;
+  background: #3ecb4e;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+@media (max-width: 767px) {
+  .error-main {
+    min-height: calc(100vh - 72px);
+    padding-block: 56px;
+  }
+}

@@ -18,6 +18,7 @@ export default [
       'tests/m4-wp12.spec.cjs',
       'tests/m4-wp13.spec.cjs',
       'tests/m4-wp13-live.spec.cjs',
+      'tests/m5-wp19.spec.cjs',
     ],
     languageOptions: { globals: globals.browser },
   },

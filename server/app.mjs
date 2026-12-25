@@ -4,6 +4,8 @@ import { randomBytes } from 'node:crypto';
 import { readFile, realpath, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { documentError, textForStatus } from './document-view.mjs';
+import { sharedHeader } from './shared-header.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const cookieName = 'vb_session';
@@ -27,6 +29,24 @@ function json(response, status, body, headers = {}) {
     ...headers,
   });
   response.end(JSON.stringify(body));
+}
+
+function documentPath(pathname) {
+  if (/^\/(?:assets|data|server|tests)\//.test(pathname) || pathname.startsWith('/.git/'))
+    return false;
+  const leaf = pathname.slice(pathname.lastIndexOf('/') + 1);
+  return !leaf.includes('.') || leaf.endsWith('.html');
+}
+
+function sendDocumentError(request, response, status) {
+  textForStatus(status);
+  const body = documentError(status).replace('<!-- shared-header -->', sharedHeader('error'));
+  response.writeHead(status, {
+    'content-type': 'text/html; charset=utf-8',
+    'content-length': Buffer.byteLength(body),
+    'cache-control': 'no-store',
+  });
+  response.end(request.method === 'HEAD' ? undefined : body);
 }
 
 function cookie(value, secure, clear = false) {
@@ -69,15 +89,9 @@ async function bodyCredential(request) {
   return credential.length > 0 && credential.length <= maxCredentialLength ? credential : null;
 }
 
-async function staticFile(request, response) {
+async function staticFile(request, response, pathname) {
   if (request.method !== 'GET' && request.method !== 'HEAD')
     return json(response, 404, { error: 'Not found' });
-  let pathname;
-  try {
-    pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
-  } catch {
-    return json(response, 404, { error: 'Not found' });
-  }
   if (pathname.includes('\0') || pathname.includes('\\'))
     return json(response, 404, { error: 'Not found' });
   if (pathname === '/' || pathname === '/beranda/') {
@@ -88,6 +102,8 @@ async function staticFile(request, response) {
     '/beranda',
     '/beranda/beranda.js',
     '/beranda/beranda.css',
+    '/header.js',
+    '/error.css',
     '/styles.css',
     '/demo-state.js',
     '/account-auth.js',
@@ -102,7 +118,9 @@ async function staticFile(request, response) {
     '/data/course-catalog.json',
   ]);
   if (!publicFiles.has(pathname) && !/^\/assets\/[A-Za-z0-9._-]+$/.test(pathname))
-    return json(response, 404, { error: 'Not found' });
+    return documentPath(pathname)
+      ? sendDocumentError(request, response, 404)
+      : json(response, 404, { error: 'Not found' });
   const target = path.resolve(
     root,
     pathname === '/beranda' ? 'beranda/index.html' : `.${pathname}`,
@@ -118,27 +136,50 @@ async function staticFile(request, response) {
     const file = entry.isDirectory() ? path.join(target, 'index.html') : target;
     const actual = await realpath(file);
     if (!actual.startsWith(root + path.sep)) throw new Error('outside root');
-    const data = await readFile(file);
+    let data = await readFile(file);
+    if (path.extname(file) === '.html') {
+      const route = pathname === '/beranda' ? 'beranda' : 'account';
+      data = Buffer.from(
+        data.toString('utf8').replace('<!-- shared-header -->', sharedHeader(route)),
+      );
+    }
     response.writeHead(200, {
       'content-type': `${types[path.extname(file)] || 'application/octet-stream'}${['.html', '.js', '.json', '.css'].includes(path.extname(file)) ? '; charset=utf-8' : ''}`,
     });
     response.end(request.method === 'HEAD' ? undefined : data);
   } catch {
-    json(response, 404, { error: 'Not found' });
+    if (!response.headersSent) {
+      if (documentPath(pathname)) sendDocumentError(request, response, 404);
+      else json(response, 404, { error: 'Not found' });
+    } else response.end();
   }
 }
 
 // The runtime entrypoint owns the official verifier. This factory's verifier
 // argument allows isolated HTTP tests to supply controlled results.
-export function createAppServer({ clientId, verifyCredential, secure = false, now = Date.now }) {
+export function createAppServer({
+  clientId,
+  verifyCredential,
+  secure = false,
+  now = Date.now,
+  documentFault,
+}) {
   if (typeof clientId !== 'string' || !clientId.trim())
     throw new Error('GOOGLE_WEB_CLIENT_ID is required');
   if (typeof verifyCredential !== 'function') throw new Error('Verifier is required');
   const sessions = new Map();
   let origin;
   const handler = async (request, response) => {
+    let documentRoute = false;
     try {
-      const pathname = new URL(request.url, 'http://localhost').pathname;
+      let pathname;
+      try {
+        pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
+      } catch {
+        return json(response, 404, { error: 'Not found' });
+      }
+      documentRoute =
+        documentPath(pathname) && !pathname.includes('\0') && !pathname.includes('\\');
       if (pathname === '/api/auth/config' && request.method === 'GET')
         return json(response, 200, { clientId });
       if (pathname === '/api/session' && request.method === 'GET') {
@@ -183,10 +224,16 @@ export function createAppServer({ clientId, verifyCredential, secure = false, no
         );
       }
       if (pathname.startsWith('/api/')) return json(response, 404, { error: 'Not found' });
-      return staticFile(request, response);
+      if (documentRoute && documentFault) {
+        const status = await documentFault({ pathname, request, response });
+        if (status !== undefined) return sendDocumentError(request, response, status);
+      }
+      return staticFile(request, response, pathname);
     } catch {
-      if (!response.headersSent) json(response, 500, { error: 'Request failed' });
-      else response.end();
+      if (!response.headersSent) {
+        if (documentRoute) sendDocumentError(request, response, 500);
+        else json(response, 500, { error: 'Request failed' });
+      } else response.end();
     }
   };
   return {

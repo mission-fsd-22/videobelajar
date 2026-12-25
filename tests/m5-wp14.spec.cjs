@@ -133,7 +133,8 @@ test('WP-14 browser route and storage contract', async ({ browser }) => {
               await page.evaluate((key) => localStorage.getItem(key), newsletterKey),
             ).toBeNull();
             await submit(page, method, `${id}@example.test`);
-            expect(alerts).toEqual([success]);
+            expect(alerts).toEqual([]);
+            await expect(page.locator('#newsletter-feedback')).toHaveText(success);
             const first = await page.evaluate(
               (key) => JSON.parse(localStorage.getItem(key)),
               newsletterKey,
@@ -150,7 +151,8 @@ test('WP-14 browser route and storage contract', async ({ browser }) => {
             );
             expect(reloaded).toEqual(first);
             await submit(page, method, `${id.toUpperCase()}@EXAMPLE.TEST`);
-            expect(alerts).toEqual([success, duplicate]);
+            expect(alerts).toEqual([]);
+            await expect(page.locator('#newsletter-feedback')).toHaveText(duplicate);
             expect(
               await page.evaluate((key) => JSON.parse(localStorage.getItem(key)), newsletterKey),
             ).toEqual(first);

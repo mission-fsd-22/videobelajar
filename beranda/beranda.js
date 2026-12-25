@@ -284,14 +284,9 @@ async function verifyAssets(courses) {
     const response = await fetch(`/${path}`);
     if (!response.ok || !response.headers.get('content-type')?.startsWith('image/'))
       throw new Error('asset');
-    const url = URL.createObjectURL(await response.blob());
-    try {
-      const image = new Image();
-      image.src = url;
-      await image.decode();
-    } finally {
-      URL.revokeObjectURL(url);
-    }
+    const asset = new Image();
+    asset.src = `/${path}`;
+    await asset.decode();
   }
 }
 

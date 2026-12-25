@@ -356,6 +356,92 @@ img {
   border-radius: 10px;
   background: #fff;
   box-shadow: 0 4px 8px #00000012;
+  cursor: pointer;
+}
+.course-card:hover {
+  box-shadow: 0 8px 18px #0000001c;
+}
+.course-card:focus-visible {
+  outline: 3px solid #f36d26;
+  outline-offset: 3px;
+}
+.course-detail {
+  width: min(640px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 20px 24px 28px;
+  border: 0;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px #0005;
+  color: #222;
+}
+.course-detail::backdrop {
+  background: #0009;
+}
+.detail-top {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 8px;
+}
+.detail-close {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 8px;
+  background: #f4f4f4;
+  color: #333;
+  font: inherit;
+  font-size: 1.6rem;
+  cursor: pointer;
+}
+.detail-close:focus-visible {
+  outline: 3px solid #f36d26;
+}
+.detail-cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  border-radius: 9px;
+}
+.course-detail h2 {
+  margin: 18px 0 10px;
+  font-size: 1.5rem;
+  line-height: 1.3;
+}
+.detail-description {
+  line-height: 1.55;
+  color: #555;
+}
+.detail-instructor {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 20px 0;
+}
+.detail-instructor strong,
+.detail-instructor span {
+  display: block;
+}
+.detail-instructor span {
+  color: #777;
+}
+.detail-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.detail-summary strong {
+  color: #3ecb4e;
+  font-size: 1.35rem;
+}
+@media (max-width: 767px) {
+  .course-detail {
+    padding: 14px 16px 22px;
+  }
+  .course-detail h2 {
+    font-size: 1.25rem;
+  }
 }
 .course-cover {
   display: block;

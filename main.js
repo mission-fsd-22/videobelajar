@@ -173,6 +173,64 @@ export const catalogState = { categories: [], courses: [], cards: [] };
 const tabs = document.querySelector('#course-tabs');
 const cards = document.querySelector('#course-cards');
 const status = document.querySelector('#catalog-status');
+const detail = document.querySelector('#course-detail');
+const detailContent = document.querySelector('#detail-content');
+const detailClose = document.querySelector('#detail-close');
+let detailTrigger = null;
+
+function closeCourseDetail() {
+  if (!detail.open) return;
+  detail.close();
+  if (detailTrigger?.isConnected) detailTrigger.focus();
+  detailTrigger = null;
+  detailContent.replaceChildren();
+}
+
+function openCourseDetail(card) {
+  const course = catalogState.courses.find((entry) => entry.id === card.dataset.courseId);
+  if (!course || !catalogState.cards.includes(card) || !card.isConnected) return;
+  closeCourseDetail();
+  detailTrigger = card;
+  const cover = image(course.cover, course.title, 'detail-cover');
+  const title = element('h2', '', course.title);
+  title.id = 'detail-title';
+  const description = element('p', 'detail-description', course.description);
+  const instructor = element('div', 'detail-instructor');
+  instructor.append(image(course.instructorAvatar, '', 'instructor-avatar'));
+  const instructorText = element('div');
+  instructorText.append(
+    element('strong', '', course.instructorName),
+    element('span', '', course.instructorRole),
+  );
+  instructor.append(instructorText);
+  const summary = element('div', 'detail-summary');
+  summary.append(
+    element('span', '', `${course.rating} dari 5 (${course.reviewCount} ulasan)`),
+    element('strong', '', course.priceLabel),
+  );
+  detailContent.replaceChildren(cover, title, description, instructor, summary);
+  detail.showModal();
+  detailClose.focus();
+}
+
+cards.addEventListener('click', (event) => {
+  const card = event.target.closest('.course-card');
+  if (card && cards.contains(card)) openCourseDetail(card);
+});
+
+cards.addEventListener('keydown', (event) => {
+  if (event.key !== 'Enter' && event.key !== ' ') return;
+  const card = event.target.closest('.course-card');
+  if (!card || !cards.contains(card)) return;
+  event.preventDefault();
+  openCourseDetail(card);
+});
+
+detailClose.addEventListener('click', closeCourseDetail);
+detail.addEventListener('cancel', (event) => {
+  event.preventDefault();
+  closeCourseDetail();
+});
 function closeCategoryDropdown(returnFocus = false) {
   categoryDropdown.hidden = true;
   categoryToggle.setAttribute('aria-expanded', 'false');
@@ -335,6 +393,9 @@ function image(src, alt, className) {
 
 function cardFor(course) {
   const card = element('article', 'course-card');
+  card.tabIndex = 0;
+  card.setAttribute('role', 'button');
+  card.setAttribute('aria-label', `Lihat detail ${course.title}`);
   card.dataset.courseId = course.id;
   card.dataset.kategori = course.kategori;
   card.dataset.mobileOrder = String(course.mobileOrder);
@@ -376,6 +437,7 @@ function cardFor(course) {
 
 async function loadCatalog() {
   status.textContent = 'Memuat koleksi course…';
+  closeCourseDetail();
   try {
     const response = await fetch('/data/course-catalog.json');
     if (!response.ok) throw new Error('network');

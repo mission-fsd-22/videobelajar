@@ -38,6 +38,9 @@ test('WP-19 production pages share header and preserve controls at both viewport
         const context = await browser.newContext({ viewport });
         if (accountState === 'Logged in') {
           await context.addInitScript((record) => {
+            const seedKey = 'videobelajar.wp19DemoSeeded';
+            if (sessionStorage.getItem(seedKey)) return;
+            sessionStorage.setItem(seedKey, 'true');
             localStorage.setItem('videobelajar.demoAccount.v1', JSON.stringify(record));
             localStorage.setItem(
               'videobelajar.demoLoggedIn.v1',

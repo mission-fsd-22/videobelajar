@@ -8,12 +8,16 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
         pass
 
     def do_GET(self):
-        if self.path.split('?', 1)[0] in ('/', '/beranda/'):
+        pathname = self.path.split('?', 1)[0]
+        if pathname == '/beranda/index.html':
+            self.send_error(404)
+            return
+        if pathname in ('/', '/beranda/'):
             self.send_response(302)
             self.send_header('Location', '/beranda')
             self.end_headers()
             return
-        if self.path.split('?', 1)[0] == '/beranda':
+        if pathname == '/beranda':
             self.path = '/beranda/index.html'
         if self.path == '/api/session':
             self.send_response(200)
@@ -24,11 +28,15 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
         super().do_GET()
 
     def do_HEAD(self):
-        if self.path.split('?', 1)[0] in ('/', '/beranda/'):
+        pathname = self.path.split('?', 1)[0]
+        if pathname == '/beranda/index.html':
+            self.send_error(404)
+            return
+        if pathname in ('/', '/beranda/'):
             self.send_response(302)
             self.send_header('Location', '/beranda')
             self.end_headers()
             return
-        if self.path.split('?', 1)[0] == '/beranda':
+        if pathname == '/beranda':
             self.path = '/beranda/index.html'
         super().do_HEAD()

@@ -6,6 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { documentError, textForStatus } from './document-view.mjs';
 import { sharedHeader } from './shared-header.mjs';
+import { documentCsp } from './csp.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const cookieName = 'vb_session';
@@ -179,7 +180,11 @@ export function createAppServer({
         return json(response, 404, { error: 'Not found' });
       }
       documentRoute =
-        documentPath(pathname) && !pathname.includes('\0') && !pathname.includes('\\');
+        !pathname.startsWith('/api/') &&
+        documentPath(pathname) &&
+        !pathname.includes('\0') &&
+        !pathname.includes('\\');
+      if (documentRoute) response.setHeader('Content-Security-Policy', documentCsp);
       if (pathname === '/api/auth/config' && request.method === 'GET')
         return json(response, 200, { clientId });
       if (pathname === '/api/session' && request.method === 'GET') {

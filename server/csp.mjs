@@ -1,0 +1,14 @@
+// The local document policy follows the resources used by the app and GIS.
+// Keep this server-owned: browser tests must observe the response header.
+export const documentCsp = [
+  "default-src 'self'",
+  "base-uri 'self'",
+  "object-src 'none'",
+  "script-src 'self' https://accounts.google.com/gsi/client",
+  "style-src-elem 'self' https://accounts.google.com/gsi/style 'sha256-XK7RzFyLTTNIa7i/q0MboN4v9nTZbxnn4RyrujogKrg='",
+  "style-src-attr 'unsafe-hashes' 'sha256-T6AAKdWxO6p6GZVyzGAJDSLhOoPuuoZ6LlqMX153CvM=' 'sha256-2EA12+9d+s6rrc0rkdIjfmjbh6p2o0ZSXs4wbZuk/tA=' 'sha256-mh6g+YvXitWjQBOga+nNJ4fqJC2sJI2lufnzl3By/GY=' 'sha256-lNwrcmxZK+GWWpofi2iadUrafXq9iXdg2vKPMh1zFjM='",
+  "img-src 'self' data:",
+  "connect-src 'self' https://accounts.google.com/gsi/",
+  'frame-src https://accounts.google.com/gsi/',
+  "form-action 'self'",
+].join('; ');

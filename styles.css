@@ -486,6 +486,7 @@ img {
 }
 .course-bottom {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
@@ -494,11 +495,12 @@ img {
   display: flex;
   align-items: center;
   gap: 1px;
-  min-width: 0;
+  flex: none;
 }
 .rating-star {
   width: 17px;
   height: 17px;
+  flex: none;
 }
 .rating-value {
   margin-left: 6px;
@@ -507,6 +509,7 @@ img {
   white-space: nowrap;
 }
 .course-price {
+  margin-left: auto;
   font-size: 1.35rem;
   color: #3ecb4e;
   white-space: nowrap;

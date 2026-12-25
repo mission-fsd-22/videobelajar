@@ -96,7 +96,9 @@ test('M3-WP05 same-origin evidence', async ({ browser }) => {
           .filter((url) => /^https?:/.test(url))
           .every(
             (url) =>
-              url.startsWith(origin + '/') || url.startsWith('https://accounts.google.com/gsi/'),
+              url.startsWith(origin + '/') ||
+              url.startsWith('https://accounts.google.com/gsi/') ||
+              url.startsWith('https://ssl.gstatic.com/_/gsi/'),
           ),
       ).toBeTruthy();
     } catch (error) {
@@ -124,7 +126,7 @@ test('M3-WP05 same-origin evidence', async ({ browser }) => {
     });
   };
   const home = async (page) => {
-    await page.goto(origin + '/');
+    await page.goto(origin + '/beranda');
     await expect(page.locator('.course-card')).toHaveCount(9);
   };
   const register = async (page, gender = 'Wanita') => {
@@ -244,12 +246,12 @@ test('M3-WP05 same-origin evidence', async ({ browser }) => {
           await shot(page, entry, `register-${viewport}`);
           await page.locator('a[href="/login"]').click();
           await expect(page).toHaveURL(origin + '/login/');
-          await page.locator('a[href="/"]').first().click();
-          await expect(page).toHaveURL(origin + '/');
+          await page.locator('a[href="/beranda"]').first().click();
+          await expect(page).toHaveURL(origin + '/beranda');
           return {
             initial,
             catalog,
-            routeSequence: ['/', '/login/', '/register/', '/login/', '/'],
+            routeSequence: ['/beranda', '/login/', '/register/', '/login/', '/beranda'],
           };
         },
       );
@@ -269,7 +271,7 @@ test('M3-WP05 same-origin evidence', async ({ browser }) => {
           expect(recordData.email).toBe(user.email);
           await shot(page, entry, `register-success-${viewport}`);
           await login(page);
-          await expect(page).toHaveURL(origin + '/');
+          await expect(page).toHaveURL(origin + '/beranda');
           await expect(page.locator('#demo-avatar')).toBeVisible();
           await expect(page.locator('#public-links')).toBeHidden();
           await expect(page.locator('.course-card')).toHaveCount(9);
@@ -377,7 +379,7 @@ test('M3-WP05 same-origin evidence', async ({ browser }) => {
         await page.locator('[name="password"]').fill(user.password);
         await page.locator('.account-primary').click();
         await expect(page.locator('#login-feedback')).toBeVisible();
-        await page.goto(origin + '/');
+        await page.goto(origin + '/beranda');
         await expect(page.locator('#demo-avatar')).toBeHidden();
         return { header: 'public', loginFeedbackVisible: true };
       },
@@ -399,7 +401,7 @@ test('M3-WP05 same-origin evidence', async ({ browser }) => {
         await page.locator('.account-primary').click();
         await expect(page.locator('#login-feedback')).toContainText('belum tersimpan');
         expect((await state(page)).markerPresent).toBeFalsy();
-        await page.goto(origin + '/');
+        await page.goto(origin + '/beranda');
         await expect(page.locator('#demo-avatar')).toBeHidden();
         return { header: 'public', loginFeedbackVisible: true, markerPresent: false };
       },
@@ -415,7 +417,7 @@ test('M3-WP05 same-origin evidence', async ({ browser }) => {
               ? route.fulfill({ status: 200, contentType: 'application/json', body: '{' })
               : route.abort(),
           );
-          await page.goto(origin + '/');
+          await page.goto(origin + '/beranda');
           await expect(page.locator('#catalog-status')).toHaveText(
             'Koleksi course tidak dapat dimuat.',
           );

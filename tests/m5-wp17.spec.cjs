@@ -150,7 +150,7 @@ test('WP-17 live card metadata contract', async ({ browser }) => {
         const requests = [];
         page.on('request', (request) => requests.push(`${request.method()} ${request.url()}`));
         try {
-          await page.goto(origin + '/');
+          await page.goto(origin + '/beranda');
           await expect(page.locator('.course-card')).toHaveCount(catalog.courses.length);
           await expect(
             page.locator(
@@ -228,7 +228,7 @@ test('WP-17 live card metadata contract', async ({ browser }) => {
       }
       const page = await context.newPage();
       try {
-        await page.goto(origin + '/');
+        await page.goto(origin + '/beranda');
         if (scenario === 'empty-filter')
           await page.locator('.course-tab[data-category-id="desain"]').click();
         const expectedStatus =

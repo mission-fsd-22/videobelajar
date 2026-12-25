@@ -6,6 +6,7 @@ seeded into the application; each temporary Chrome profile is deleted at exit.
 import base64
 import functools
 import http.server
+from legacy_static_handler import QuietHandler
 import json
 import pathlib
 import subprocess
@@ -22,11 +23,6 @@ CHROME = pathlib.Path(r"C:\Program Files\Google\Chrome\Application\chrome.exe")
 KEY = "videobelajar.demoAccount.v1"
 OUTPUT = pathlib.Path(sys.argv[1]).resolve()
 OUTPUT.mkdir(parents=True, exist_ok=True)
-
-
-class QuietHandler(http.server.SimpleHTTPRequestHandler):
-    def log_message(self, *_args):
-        pass
 
 
 class Browser:
@@ -167,7 +163,7 @@ def main():
         try:
             observations["browser"] = browser.version
             browser.viewport(1440, 900)
-            browser.goto(origin + "/")
+            browser.goto(origin + "/beranda")
             browser.js("document.querySelector('.register-link').click()")
             for _ in range(100):
                 if browser.js("location.pathname") == "/register/":
@@ -222,7 +218,7 @@ def main():
             observations["scenarios"]["reload"] = reloaded | {"record": record}
             browser.goto(origin + "/login")
             assert browser.js("localStorage.getItem('videobelajar.demoAccount.v1')") == success["record"]
-            browser.goto(origin + "/")
+            browser.goto(origin + "/beranda")
             assert browser.js("localStorage.getItem('videobelajar.demoAccount.v1')") == success["record"]
             observations["scenarios"]["route-handoff"] = {"visited": ["/register", "/login", "/"], "record": record}
         finally:

@@ -59,7 +59,7 @@ test('WP-14 browser route and storage contract', async ({ browser }) => {
       await dialog.accept();
     });
     try {
-      await page.goto(origin + '/');
+      await page.goto(origin + '/beranda');
       await expect(headerControl(page, accountState, viewport)).toBeVisible();
       await expect(page.locator('.course-card')).toHaveCount(9);
       const storageBefore = await page.evaluate((key) => localStorage.getItem(key), newsletterKey);

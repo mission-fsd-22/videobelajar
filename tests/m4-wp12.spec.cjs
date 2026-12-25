@@ -123,7 +123,7 @@ test('WP-12 browser session paths', async ({ browser }) => {
           await expect(button).toBeFocused();
         }
         await page.evaluate(() => window.__gisCallback({ credential: 'accepted-credential' }));
-        await expect(page).toHaveURL(origin + '/');
+        await expect(page).toHaveURL(origin + '/beranda');
         await expect(page.locator('#demo-avatar')).toBeVisible();
         await capture(page, `google-header-${viewport.width}`);
         await expect(page.locator('#demo-avatar')).toHaveAttribute(
@@ -204,12 +204,12 @@ test('WP-12 browser session paths', async ({ browser }) => {
       await page.locator('#auth-retry').click();
       await expect(page.locator('#google-control button')).toBeVisible();
       await page.evaluate(() => window.__gisCallback({ credential: 'accepted-credential' }));
-      await expect(page).toHaveURL(origin + '/');
+      await expect(page).toHaveURL(origin + '/beranda');
       await expect(page.locator('#demo-avatar')).toBeVisible();
     });
     await use('session-status-failure', desktop, async (page, context) => {
       await context.route('**/api/session', (route) => route.fulfill({ status: 503, body: '{}' }));
-      await page.goto(origin + '/');
+      await page.goto(origin + '/beranda');
       await expect(page.locator('#session-feedback')).toContainText('tidak tersedia');
       await expect(page.locator('#demo-avatar')).toBeHidden();
       await expect(page.locator('.login-link')).toBeHidden();
@@ -218,7 +218,7 @@ test('WP-12 browser session paths', async ({ browser }) => {
       await expect(page.locator('.login-link')).toBeVisible();
     });
     await use('demo-guard-and-logout', mobile, async (page) => {
-      await page.goto(origin + '/');
+      await page.goto(origin + '/beranda');
       await page.evaluate(
         ([ak, mk, record]) => {
           localStorage.setItem(ak, JSON.stringify(record));
@@ -239,7 +239,7 @@ test('WP-12 browser session paths', async ({ browser }) => {
       expect(await page.evaluate((key) => localStorage.getItem(key), accountKey)).not.toBeNull();
     });
     await use('logout-failure', desktop, async (page, context) => {
-      await page.goto(origin + '/');
+      await page.goto(origin + '/beranda');
       await page.evaluate(
         ([ak, mk, record]) => {
           localStorage.setItem(ak, JSON.stringify(record));
@@ -262,7 +262,7 @@ test('WP-12 browser session paths', async ({ browser }) => {
       await page.goto(origin + '/login/');
       await expect(page.locator('#google-control button')).toBeVisible();
       await page.evaluate(() => window.__gisCallback({ credential: 'accepted-credential' }));
-      await expect(page).toHaveURL(origin + '/');
+      await expect(page).toHaveURL(origin + '/beranda');
       await page.evaluate(
         ([ak, mk, record]) => {
           localStorage.setItem(ak, JSON.stringify(record));

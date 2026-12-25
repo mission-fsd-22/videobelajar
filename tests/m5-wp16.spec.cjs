@@ -67,7 +67,7 @@ test('WP-16 live course detail contract', async ({ browser }) => {
         const requests = [];
         page.on('request', (request) => requests.push(`${request.method()} ${request.url()}`));
         try {
-          await page.goto(origin + '/');
+          await page.goto(origin + '/beranda');
           await expect(page.locator('.course-card')).toHaveCount(catalog.courses.length);
           await expect(page.locator('#course-detail')).not.toBeVisible();
           await expect(
@@ -188,7 +188,7 @@ test('WP-16 live course detail contract', async ({ browser }) => {
             if (viewport.width < 768) await page.locator('.menu-toggle').click();
             await page.locator('.login-link').click();
             await expect(page).toHaveURL(origin + '/login/');
-            await page.goto(origin + '/');
+            await page.goto(origin + '/beranda');
             if (viewport.width < 768) await page.locator('.menu-toggle').click();
             await page.locator('.register-link').click();
             await expect(page).toHaveURL(origin + '/register/');
@@ -225,7 +225,7 @@ test('WP-16 live course detail contract', async ({ browser }) => {
         );
       const page = await context.newPage();
       try {
-        await page.goto(origin + '/');
+        await page.goto(origin + '/beranda');
         await expect(page.locator('#catalog-status')).toHaveText(
           failure === 'empty' ? 'Belum ada course tersedia.' : 'Koleksi course tidak dapat dimuat.',
         );

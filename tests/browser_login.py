@@ -2,6 +2,7 @@
 
 import functools
 import http.server
+from legacy_static_handler import QuietHandler
 import json
 import pathlib
 import subprocess
@@ -21,9 +22,6 @@ USER = dict(name="Demo Siswa", email="demo@example.test", gender="Wanita",
             passwordConfirmation="demo-password")
 
 
-class QuietHandler(http.server.SimpleHTTPRequestHandler):
-    def log_message(self, *_args):
-        pass
 
 
 def state(page):
@@ -59,7 +57,7 @@ def login(page, email=USER['email'], password=USER['password'], keyboard=False, 
     else:
         page.locator('.account-primary').click()
     if success:
-        page.wait_for_url(page.context._origin + '/')
+        page.wait_for_url(page.context._origin + '/beranda')
         page.locator('.course-card').first.wait_for()
     return state(page)
 
@@ -99,7 +97,7 @@ def main(output):
 
             empty = context()
             page = empty.new_page()
-            page.goto(origin + '/')
+            page.goto(origin + '/beranda')
             page.locator('.menu-toggle').is_hidden()
             page.locator('.course-card').first.wait_for()
             first = state(page)
@@ -133,7 +131,7 @@ def main(output):
                     page.goto(origin + '/login')
                 result = login(page, email, password)
                 assert result['path'] == '/login/' and result['message'] and result['marker'] is None
-                page.goto(origin + '/')
+                page.goto(origin + '/beranda')
                 home = state(page)
                 assert not home['avatarVisible'] and home['publicVisible']
                 evidence['scenarios'][label] = {'login': result, 'home': home}
@@ -146,7 +144,7 @@ def main(output):
                 page.evaluate('([key, value]) => localStorage.setItem(key, value)', [ACCOUNT, value])
                 result = login(page)
                 assert result['path'] == '/login/' and result['message'] and result['marker'] is None
-                page.goto(origin + '/')
+                page.goto(origin + '/beranda')
                 assert not state(page)['avatarVisible']
                 evidence['scenarios'][label] = result
                 ctx.close()
@@ -170,7 +168,7 @@ def main(output):
                 ctx = context(width)
                 page = ctx.new_page()
                 page.on('request', lambda request: evidence['requests'].append(request.url))
-                page.goto(origin + '/')
+                page.goto(origin + '/beranda')
                 if width == 390:
                     assert state(page)['menuVisible']
                     page.locator('.menu-toggle').click()
@@ -187,7 +185,7 @@ def main(output):
                 page.goto(origin + '/login')
                 result = login(page, keyboard=True, success=True)
                 page.locator('.course-card').first.wait_for()
-                assert result['path'] == '/' and json.loads(result['marker']) == {'version': 1, 'email': USER['email']}
+                assert result['path'] == '/beranda' and json.loads(result['marker']) == {'version': 1, 'email': USER['email']}
                 assert result['avatarVisible'] and not result['publicVisible'] and result['cards'] == 9
                 assert result['scrollWidth'] <= result['viewportWidth']
                 page.screenshot(path=str(output / f'logged-in-{label}.png'), full_page=True)
@@ -233,7 +231,7 @@ def main(output):
             ctx = context()
             ctx.add_init_script("Storage.prototype.getItem = () => { throw new DOMException('denied', 'SecurityError') }")
             page = ctx.new_page()
-            page.goto(origin + '/')
+            page.goto(origin + '/beranda')
             denied_home = state(page)
             assert not denied_home['avatarVisible'] and denied_home['publicVisible']
             evidence['scenarios']['denied-home-read'] = denied_home
@@ -251,7 +249,7 @@ def main(output):
             persistent = playwright.chromium.launch_persistent_context(
                 str(profile), executable_path=CHROME, headless=True)
             page = persistent.pages[0] if persistent.pages else persistent.new_page()
-            page.goto(origin + '/')
+            page.goto(origin + '/beranda')
             restarted = state(page)
             assert restarted['avatarVisible'] and not restarted['publicVisible']
             evidence['scenarios']['restart'] = restarted

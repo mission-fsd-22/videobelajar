@@ -80,11 +80,15 @@ async function staticFile(request, response) {
   }
   if (pathname.includes('\0') || pathname.includes('\\'))
     return json(response, 404, { error: 'Not found' });
+  if (pathname === '/' || pathname === '/beranda/') {
+    response.writeHead(302, { location: '/beranda' });
+    return response.end();
+  }
   const publicFiles = new Set([
-    '/',
-    '/index.html',
+    '/beranda',
+    '/beranda/beranda.js',
+    '/beranda/beranda.css',
     '/styles.css',
-    '/main.js',
     '/demo-state.js',
     '/account-auth.js',
     '/login',
@@ -99,7 +103,10 @@ async function staticFile(request, response) {
   ]);
   if (!publicFiles.has(pathname) && !/^\/assets\/[A-Za-z0-9._-]+$/.test(pathname))
     return json(response, 404, { error: 'Not found' });
-  const target = path.resolve(root, `.${pathname}`);
+  const target = path.resolve(
+    root,
+    pathname === '/beranda' ? 'beranda/index.html' : `.${pathname}`,
+  );
   if (target !== root && !target.startsWith(root + path.sep))
     return json(response, 404, { error: 'Not found' });
   try {

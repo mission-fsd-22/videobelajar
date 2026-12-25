@@ -142,7 +142,7 @@ export function setupAccountAuth({ form, container, feedback, label }) {
       });
       if (!response.ok) throw new Error('credential');
       if (!(await sessionStatus())) throw new Error('session');
-      window.location.assign('/');
+      window.location.assign('/beranda');
     } catch {
       message('Masuk dengan Google gagal. Coba lagi.');
       retry.hidden = false;

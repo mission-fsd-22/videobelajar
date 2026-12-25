@@ -101,7 +101,7 @@ test('WP-15 live category, interaction, failure, and account contract', async ({
         const context = await contextFor(accountState, viewport);
         const page = await context.newPage();
         try {
-          await page.goto(origin + '/');
+          await page.goto(origin + '/beranda');
           await expect(page.locator('.course-tab')).toHaveCount(catalog.categories.length);
           await expect(page.locator('#category-dropdown .category-choice')).toHaveCount(
             catalog.categories.length,
@@ -228,7 +228,7 @@ test('WP-15 live category, interaction, failure, and account contract', async ({
             await expect(page.locator('.register-link')).toHaveAttribute('href', '/register');
             await page.locator('.login-link').click();
             await expect(page).toHaveURL(origin + '/login/');
-            await page.goto(origin + '/');
+            await page.goto(origin + '/beranda');
             if (viewport.width < 768) await page.locator('.menu-toggle').click();
             await page.locator('.register-link').click();
             await expect(page).toHaveURL(origin + '/register/');
@@ -271,7 +271,7 @@ test('WP-15 live category, interaction, failure, and account contract', async ({
         );
       const page = await context.newPage();
       try {
-        await page.goto(origin + '/');
+        await page.goto(origin + '/beranda');
         if (failure === 'empty') {
           await expect(page.locator('#catalog-status')).toHaveText('Belum ada course tersedia.');
           await expect(page.locator('#category-toggle')).toBeVisible();

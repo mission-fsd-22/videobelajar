@@ -56,5 +56,5 @@ form.addEventListener('submit', async (event) => {
   } catch {
     return showError('Login belum tersimpan. Coba lagi saat penyimpanan browser tersedia.');
   }
-  window.location.assign('/');
+  window.location.assign('/beranda');
 });

@@ -5,7 +5,7 @@ export default [
   { ignores: ['node_modules/**', 'test-results/**', '.agents/**', '.atlas/**'] },
   js.configs.recommended,
   {
-    files: ['*.js', 'login/**/*.js', 'register/**/*.js'],
+    files: ['*.js', 'login/**/*.js', 'register/**/*.js', 'beranda/**/*.js'],
     languageOptions: { globals: globals.browser },
   },
   {

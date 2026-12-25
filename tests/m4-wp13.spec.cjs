@@ -78,7 +78,7 @@ test('WP-13 controlled transition and clean-state matrix', async ({ browser }) =
       'clean-public-and-demo-registration',
       { width: 1440, height: 900 },
       async (page, capture) => {
-        await page.goto(origin + '/');
+        await page.goto(origin + '/beranda');
         await expect(page.locator('.login-link')).toBeVisible();
         await expect(page.locator('.register-link')).toBeVisible();
         await expect(
@@ -113,7 +113,7 @@ test('WP-13 controlled transition and clean-state matrix', async ({ browser }) =
         await page.locator('#login-email').fill(demo.email);
         await page.locator('#login-password').fill(demo.password);
         await page.locator('#login-form button[type="submit"]').click();
-        await expect(page).toHaveURL(origin + '/');
+        await expect(page).toHaveURL(origin + '/beranda');
         await expect(page.locator('#demo-avatar')).toBeVisible();
         await capture('demo-signed-in-mobile');
         await page.goto(origin + '/register/');
@@ -128,7 +128,7 @@ test('WP-13 controlled transition and clean-state matrix', async ({ browser }) =
         await page.goto(origin + '/login/');
         await expect.poll(() => page.evaluate(() => typeof window.__gisCallback)).toBe('function');
         await page.evaluate(() => window.__gisCallback({ credential: 'accepted-credential' }));
-        await expect(page).toHaveURL(origin + '/');
+        await expect(page).toHaveURL(origin + '/beranda');
         await expect(page.locator('#demo-avatar')).toHaveAttribute(
           'aria-label',
           'Buka menu akun Google',
@@ -159,12 +159,12 @@ test('WP-13 controlled transition and clean-state matrix', async ({ browser }) =
         await page.goto(origin + '/register/');
         await expect.poll(() => page.evaluate(() => typeof window.__gisCallback)).toBe('function');
         await page.evaluate(() => window.__gisCallback({ credential: 'accepted-credential' }));
-        await expect(page).toHaveURL(origin + '/');
+        await expect(page).toHaveURL(origin + '/beranda');
         await page.goto(origin + '/register/');
         await expect(page.locator('#signed-in-route')).toBeVisible();
         await expect(page.locator('#register-form')).toBeHidden();
         await capture('google-register-guard-desktop');
-        await page.goto(origin + '/');
+        await page.goto(origin + '/beranda');
         await page.evaluate(
           ([ak, mk, record]) => {
             localStorage.setItem(ak, JSON.stringify(record));

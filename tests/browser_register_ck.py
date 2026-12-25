@@ -2,6 +2,7 @@
 
 import functools
 import http.server
+from legacy_static_handler import QuietHandler
 import json
 import pathlib
 import subprocess
@@ -20,9 +21,6 @@ VALID = dict(name="Demo Siswa", email="demo@example.test", gender="Wanita",
              passwordConfirmation="demo-password")
 
 
-class QuietHandler(http.server.SimpleHTTPRequestHandler):
-    def log_message(self, *_args):
-        pass
 
 
 def observe(page):
@@ -84,7 +82,7 @@ def main(output):
             page = context.new_page()
             requests = []
             page.on('request', lambda request: requests.append(request.url))
-            page.goto(origin + '/')
+            page.goto(origin + '/beranda')
             page.locator('.register-link').click()
             assert page.url.endswith('/register/')
             empty = observe(page)

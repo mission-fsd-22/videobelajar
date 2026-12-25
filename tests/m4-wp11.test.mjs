@@ -43,7 +43,7 @@ test('M4-WP11 same-origin trust and session contract', async () => {
     assert.match(config.type, /application\/json/);
     record('config', { status: config.status, shape: '{clientId}' });
 
-    for (const route of ['/', '/login/', '/register/', '/assets/google-icon.svg', '/data/course-catalog.json']) {
+    for (const route of ['/beranda', '/login/', '/register/', '/assets/google-icon.svg', '/data/course-catalog.json']) {
       const result = await request(origin, route);
       assert.equal(result.status, 200, route);
       assert.match(result.type, route.endsWith('.svg') ? /image\/svg\+xml/ : route.endsWith('.json') ? /application\/json/ : /text\/html/);

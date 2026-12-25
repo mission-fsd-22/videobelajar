@@ -81,7 +81,7 @@
               Daftarkan dirimu untuk mendapatkan informasi terbaru dan penawaran spesial dari
               program-program terbaik hariesok.id
             </p>
-            <form class="newsletter-form" aria-label="Minat newsletter">
+            <form class="newsletter-form" aria-label="Minat newsletter" novalidate>
               <label class="sr-only" for="newsletter-email">Alamat email</label>
               <input
                 id="newsletter-email"
@@ -90,8 +90,15 @@
                 autocomplete="email"
                 placeholder="Masukkan Emailmu"
               />
-              <button type="button">Subscribe</button>
+              <button type="submit">Subscribe</button>
             </form>
+            <p
+              id="newsletter-feedback"
+              class="newsletter-feedback"
+              role="status"
+              aria-live="polite"
+              hidden
+            ></p>
           </div>
         </section>
       </div>

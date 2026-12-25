@@ -394,7 +394,7 @@ img {
   line-height: 1.2;
   margin: 2px 0 12px;
 }
-.newsletter-content > p:not(.eyebrow) {
+.newsletter-content > p:not(.eyebrow, .newsletter-feedback) {
   margin: 0 auto 38px;
   line-height: 1.4;
 }
@@ -425,7 +425,12 @@ img {
   font-weight: 700;
   min-height: 42px;
   padding: 8px 24px;
-  cursor: default;
+  cursor: pointer;
+}
+.newsletter-feedback {
+  margin: 12px auto 0;
+  color: #fff;
+  font-weight: 600;
 }
 .site-footer {
   background: #fff;
@@ -662,7 +667,7 @@ img {
   .newsletter h2 {
     font-size: 1.8rem;
   }
-  .newsletter-content > p:not(.eyebrow) {
+  .newsletter-content > p:not(.eyebrow, .newsletter-feedback) {
     margin-bottom: 30px;
   }
   .newsletter-form {

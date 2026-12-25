@@ -117,8 +117,51 @@ function syncFooter() {
 wideHeader.addEventListener('change', syncFooter);
 syncFooter();
 
-document.querySelector('.newsletter-form').addEventListener('submit', (event) => {
+const newsletterKey = 'videobelajar.newsletterEmails.v1';
+const newsletterForm = document.querySelector('.newsletter-form');
+const newsletterEmail = document.querySelector('#newsletter-email');
+const newsletterFeedback = document.querySelector('#newsletter-feedback');
+const validNewsletterEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+
+function showNewsletterFeedback(message) {
+  newsletterFeedback.textContent = message;
+  newsletterFeedback.hidden = false;
+}
+
+newsletterForm.addEventListener('submit', (event) => {
   event.preventDefault();
+  const email = newsletterEmail.value.trim().toLowerCase();
+  if (!validNewsletterEmail(email)) {
+    showNewsletterFeedback('Masukkan alamat email yang valid.');
+    newsletterEmail.focus();
+    return;
+  }
+
+  try {
+    const stored = localStorage.getItem(newsletterKey);
+    const emails = stored === null ? [] : JSON.parse(stored);
+    if (
+      !Array.isArray(emails) ||
+      !emails.every((entry) => typeof entry === 'string' && validNewsletterEmail(entry)) ||
+      new Set(emails.map((entry) => entry.toLowerCase())).size !== emails.length
+    ) {
+      throw new Error('Invalid newsletter list');
+    }
+    if (emails.some((entry) => entry.toLowerCase() === email)) {
+      const message = 'Email kamu sudah terdaftar untuk menerima Newsletter dari kami.';
+      showNewsletterFeedback(message);
+      window.alert(message);
+      return;
+    }
+    localStorage.setItem(newsletterKey, JSON.stringify([...emails, email]));
+    const message = 'Selamat, Newsletter sudah berhasil dikirimkan, silahkan cek email ya.';
+    showNewsletterFeedback(message);
+    window.alert(message);
+  } catch {
+    showNewsletterFeedback(
+      'Newsletter gagal disimpan. Coba lagi setelah penyimpanan browser tersedia.',
+    );
+  }
 });
 
 export const catalogState = { categories: [], courses: [], cards: [] };

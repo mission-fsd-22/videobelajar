@@ -179,6 +179,28 @@ test('WP-14 browser route and storage contract', async ({ browser }) => {
         return { invalidNoWrite: true };
       },
     );
+    for (const [id, email] of [
+      ['invalid-domain-label', 'a@b..c'],
+      ['invalid-angle-brackets', '<x>@foo.com'],
+    ]) {
+      await scenario(
+        id,
+        'public',
+        { width: 1440, height: 900 },
+        'Subscribe',
+        async (page, alerts) => {
+          const input = page.locator('#newsletter-email');
+          await submit(page, 'Subscribe', email);
+          expect(await input.evaluate((element) => element.checkValidity())).toBe(false);
+          expect(alerts).toEqual([]);
+          await expect(page.locator('#newsletter-feedback')).toContainText(
+            'Masukkan alamat email yang valid.',
+          );
+          expect(await page.evaluate((key) => localStorage.getItem(key), newsletterKey)).toBeNull();
+          return { attemptedEmail: email, invalidNoWrite: true };
+        },
+      );
+    }
     await scenario(
       'malformed-demo',
       'demo',

@@ -121,7 +121,10 @@ const newsletterKey = 'videobelajar.newsletterEmails.v1';
 const newsletterForm = document.querySelector('.newsletter-form');
 const newsletterEmail = document.querySelector('#newsletter-email');
 const newsletterFeedback = document.querySelector('#newsletter-feedback');
-const validNewsletterEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+const validNewsletterEmail = (value) =>
+  /^[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/i.test(
+    value,
+  );
 
 function showNewsletterFeedback(message) {
   newsletterFeedback.textContent = message;
@@ -131,7 +134,7 @@ function showNewsletterFeedback(message) {
 newsletterForm.addEventListener('submit', (event) => {
   event.preventDefault();
   const email = newsletterEmail.value.trim().toLowerCase();
-  if (!validNewsletterEmail(email)) {
+  if (!newsletterEmail.checkValidity() || !validNewsletterEmail(email)) {
     showNewsletterFeedback('Masukkan alamat email yang valid.');
     newsletterEmail.focus();
     return;

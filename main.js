@@ -155,13 +155,11 @@ newsletterForm.addEventListener('submit', (event) => {
     if (emails.some((entry) => entry.toLowerCase() === email)) {
       const message = 'Email kamu sudah terdaftar untuk menerima Newsletter dari kami.';
       showNewsletterFeedback(message);
-      window.alert(message);
       return;
     }
     localStorage.setItem(newsletterKey, JSON.stringify([...emails, email]));
     const message = 'Selamat, Newsletter sudah berhasil dikirimkan, silahkan cek email ya.';
     showNewsletterFeedback(message);
-    window.alert(message);
   } catch {
     showNewsletterFeedback(
       'Newsletter gagal disimpan. Coba lagi setelah penyimpanan browser tersedia.',

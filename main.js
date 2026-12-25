@@ -7,6 +7,9 @@ const dropdown = document.querySelector('#account-dropdown');
 const logoutButton = document.querySelector('#logout-button');
 const sessionFeedback = document.querySelector('#session-feedback');
 const headerCategory = document.querySelector('#header-category');
+const categoryToggle = document.querySelector('#category-toggle');
+const categoryDropdown = document.querySelector('#category-dropdown');
+const footerCategories = document.querySelector('#footer-categories');
 const wideHeader = window.matchMedia('(min-width: 48rem)');
 let source = 'resolving';
 
@@ -23,7 +26,6 @@ function setSource(value) {
     'aria-label',
     value === 'google' ? 'Buka menu akun Google' : 'Buka menu akun demo',
   );
-  headerCategory.hidden = !loggedIn;
   menuButton.hidden = loggedIn || value === 'resolving' || value === 'error';
   if (!loggedIn) closeDropdown();
   syncNavigation();
@@ -171,6 +173,32 @@ export const catalogState = { categories: [], courses: [], cards: [] };
 const tabs = document.querySelector('#course-tabs');
 const cards = document.querySelector('#course-cards');
 const status = document.querySelector('#catalog-status');
+function closeCategoryDropdown(returnFocus = false) {
+  categoryDropdown.hidden = true;
+  categoryToggle.setAttribute('aria-expanded', 'false');
+  if (returnFocus) categoryToggle.focus();
+}
+
+categoryToggle.addEventListener('click', () => {
+  const opening = categoryDropdown.hidden;
+  categoryDropdown.hidden = !opening;
+  categoryToggle.setAttribute('aria-expanded', String(opening));
+  if (opening) categoryDropdown.querySelector('button[aria-current="true"]')?.focus();
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && !categoryDropdown.hidden) closeCategoryDropdown(true);
+});
+
+document.addEventListener('pointerdown', (event) => {
+  if (!headerCategory.contains(event.target)) closeCategoryDropdown();
+});
+
+function navigateToCollection() {
+  if (window.location.hash !== '#koleksi') window.location.hash = 'koleksi';
+  document.querySelector('#koleksi').scrollIntoView();
+}
+
 function selectCategory(id) {
   if (!catalogState.categories.some((category) => category.id === id)) return;
   const all = id === 'semua-kelas';
@@ -183,6 +211,9 @@ function selectCategory(id) {
     tab.setAttribute('aria-current', String(selected));
     tab.setAttribute('aria-pressed', String(selected));
   }
+  for (const choice of document.querySelectorAll('.category-choice')) {
+    choice.setAttribute('aria-current', String(choice.dataset.categoryId === id));
+  }
   status.textContent = visible.length
     ? ''
     : all
@@ -192,7 +223,26 @@ function selectCategory(id) {
 
 tabs.addEventListener('click', (event) => {
   const tab = event.target.closest('.course-tab');
-  if (tab && tabs.contains(tab)) selectCategory(tab.dataset.categoryId);
+  if (tab && tabs.contains(tab)) {
+    selectCategory(tab.dataset.categoryId);
+    navigateToCollection();
+  }
+});
+
+categoryDropdown.addEventListener('click', (event) => {
+  const choice = event.target.closest('.category-choice');
+  if (!choice || !categoryDropdown.contains(choice)) return;
+  selectCategory(choice.dataset.categoryId);
+  closeCategoryDropdown();
+  navigateToCollection();
+});
+
+footerCategories.addEventListener('click', (event) => {
+  const choice = event.target.closest('.category-choice');
+  if (!choice || !footerCategories.contains(choice)) return;
+  event.preventDefault();
+  selectCategory(choice.dataset.categoryId);
+  navigateToCollection();
 });
 
 function requiredText(value) {
@@ -339,8 +389,25 @@ async function loadCatalog() {
       tab.setAttribute('aria-pressed', String(category.id === 'semua-kelas'));
       return tab;
     });
+    const dropdownNodes = data.categories.map((category) => {
+      const choice = element('button', 'category-choice', category.label);
+      choice.type = 'button';
+      choice.dataset.categoryId = category.id;
+      return choice;
+    });
+    const footerNodes = data.categories.map((category) => {
+      const item = element('li');
+      const choice = element('a', 'category-choice', category.label);
+      choice.href = '#koleksi';
+      choice.dataset.categoryId = category.id;
+      item.append(choice);
+      return item;
+    });
     const cardNodes = data.courses.map(cardFor);
     tabs.replaceChildren(...tabNodes);
+    categoryDropdown.replaceChildren(...dropdownNodes);
+    footerCategories.replaceChildren(...footerNodes);
+    headerCategory.hidden = false;
     cards.replaceChildren(...cardNodes);
     catalogState.categories = data.categories;
     catalogState.courses = data.courses;
@@ -349,6 +416,10 @@ async function loadCatalog() {
     document.dispatchEvent(new CustomEvent('catalog:ready', { detail: catalogState }));
   } catch {
     tabs.replaceChildren();
+    categoryDropdown.replaceChildren();
+    footerCategories.replaceChildren();
+    closeCategoryDropdown();
+    headerCategory.hidden = true;
     cards.replaceChildren();
     catalogState.categories = [];
     catalogState.courses = [];

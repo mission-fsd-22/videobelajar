@@ -29,7 +29,22 @@
             <li><a class="login-link" href="/login">Login</a></li>
             <li><a class="register-link" href="/register">Register</a></li>
           </ul>
-          <span class="header-category" id="header-category" hidden>Kategori</span>
+          <div class="header-category" id="header-category" hidden>
+            <button
+              id="category-toggle"
+              type="button"
+              aria-controls="category-dropdown"
+              aria-expanded="false"
+            >
+              Kategori
+            </button>
+            <div
+              id="category-dropdown"
+              class="category-dropdown"
+              aria-label="Kategori course"
+              hidden
+            ></div>
+          </div>
           <button
             class="demo-avatar"
             id="demo-avatar"
@@ -126,13 +141,7 @@
               <summary>
                 Kategori <img src="/assets/footer-arrow-right.svg" alt="" width="24" height="24" />
               </summary>
-              <ul>
-                <li>Digital &amp; Teknologi</li>
-                <li>Pemasaran</li>
-                <li>Manajemen Bisnis</li>
-                <li>Pengembangan Diri</li>
-                <li>Desain</li>
-              </ul>
+              <ul id="footer-categories"></ul>
             </details>
             <details class="footer-group">
               <summary>

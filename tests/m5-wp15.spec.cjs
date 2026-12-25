@@ -31,6 +31,9 @@ test('WP-15 live category, interaction, failure, and account contract', async ({
     if (accountState === 'demo') {
       await context.addInitScript(
         ([account, marker, record]) => {
+          const seedKey = 'videobelajar.wp15DemoSeeded';
+          if (sessionStorage.getItem(seedKey)) return;
+          sessionStorage.setItem(seedKey, 'true');
           localStorage.setItem(account, JSON.stringify(record));
           localStorage.setItem(marker, JSON.stringify({ version: 1, email: record.email }));
         },

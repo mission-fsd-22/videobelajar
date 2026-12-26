@@ -1,7 +1,8 @@
 import { isDemoLoggedIn, markerKey } from '/demo-state.js';
 import { readSession } from '/session.js';
 
-export const wideHeader = window.matchMedia('(min-width: 48rem)');
+// Keep this 768px boundary aligned with the header CSS max-width: 767px branch.
+export const wideHeader = window.matchMedia('(min-width: 768px)');
 
 if (document.querySelector('.public-nav')) {
   const menuButton = document.querySelector('.menu-toggle');

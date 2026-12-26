@@ -597,6 +597,7 @@
   border: 1.5px solid #aaa;
   border-radius: 50%;
 }
+/* Header mobile branch pairs with header.js min-width: 768px. */
 @media (max-width: 767px) {
   .menu-toggle {
     display: grid;

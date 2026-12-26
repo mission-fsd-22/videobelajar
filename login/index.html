@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Masuk | videobelajar</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/beranda/beranda.css" />
+    <script src="/header.js" type="module"></script>
+    <script src="/login/login.js" type="module"></script>
+  </head>
+  <body class="account-page login-page">
+    <!-- shared-header -->
+    <main class="account-main">
+      <section class="account-card" aria-labelledby="account-title">
+        <div class="account-heading">
+          <h1 id="account-title">Masuk ke Akun</h1>
+          <p>Yuk, lanjutin belajarmu di videobelajar.</p>
+        </div>
+        <p id="signed-in-route" class="account-feedback" role="status" hidden></p>
+        <a class="account-secondary signed-in-link" href="/beranda">Buka Beranda untuk Logout</a>
+        <form id="login-form" class="account-form" autocomplete="on" novalidate>
+          <div class="form-field">
+            <label for="login-email"
+              >E-Mail <span class="required-mark" aria-hidden="true">*</span></label
+            >
+            <input id="login-email" name="email" type="email" autocomplete="email" required />
+          </div>
+          <div class="form-field">
+            <label for="login-password"
+              >Kata Sandi <span class="required-mark" aria-hidden="true">*</span></label
+            >
+            <div class="password-field">
+              <input
+                id="login-password"
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                required
+              /><img src="/assets/eye-off-icon.svg" alt="" aria-hidden="true" />
+            </div>
+          </div>
+          <div class="deferred-row"><span>Lupa Password?</span></div>
+          <p
+            id="login-feedback"
+            class="account-feedback"
+            data-state="error"
+            role="status"
+            aria-live="polite"
+            hidden
+          ></p>
+          <div class="account-actions">
+            <button class="account-primary" type="submit">Masuk</button>
+            <a class="account-secondary" href="/register">Daftar</a>
+          </div>
+          <div class="account-divider"><span>atau</span></div>
+          <div class="google-control" id="google-control" aria-label="Masuk dengan Google"></div>
+          <p
+            id="auth-feedback"
+            class="account-feedback"
+            role="status"
+            aria-live="polite"
+            hidden
+          ></p>
+          <button id="auth-retry" class="auth-retry" type="button" hidden>Coba lagi</button>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>

@@ -5,3 +5,7 @@
 .atlas/
 atlas-workflow.local.yaml
 # <<< atlas-skills >>>
+node_modules/
+test-results/
+__pycache__/
+.env

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Temukan video pembelajaran interaktif di videobelajar." />
+    <title>Beranda | videobelajar</title>
+    <link rel="preload" href="/assets/hero.jpg" as="image" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/beranda/beranda.css" />
+    <script src="/header.js" type="module"></script>
+    <script src="/beranda/beranda.js" type="module"></script>
+  </head>
+  <body>
+    <!-- shared-header -->
+
+    <main>
+      <div class="main-content page-width">
+        <section class="hero" aria-labelledby="hero-heading">
+          <div class="hero-content">
+            <h1 id="hero-heading">
+              Revolusi Pembelajaran: Temukan Ilmu Baru melalui Platform Video Interaktif!
+            </h1>
+            <p>
+              Temukan ilmu baru yang menarik dan mendalam melalui koleksi video pembelajaran
+              berkualitas tinggi. Tidak hanya itu, Anda juga dapat berpartisipasi dalam latihan
+              interaktif yang akan meningkatkan pemahaman Anda.
+            </p>
+            <a class="hero-action" href="#koleksi">Temukan Video Course untuk Dipelajari!</a>
+          </div>
+        </section>
+
+        <section class="catalog" id="koleksi" aria-labelledby="catalog-heading">
+          <h2 id="catalog-heading">Koleksi Video Pembelajaran Unggulan</h2>
+          <p class="catalog-intro">Jelajahi Dunia Pengetahuan Melalui Pilihan Kami!</p>
+          <div id="course-tabs" class="course-tabs" aria-label="Kategori course"></div>
+          <p id="catalog-status" class="catalog-status" role="status" aria-live="polite"></p>
+          <div id="course-cards" class="course-cards" aria-label="Daftar course"></div>
+        </section>
+
+        <section class="newsletter" aria-labelledby="newsletter-heading">
+          <div class="newsletter-content">
+            <p class="eyebrow">NEWSLETTER</p>
+            <h2 id="newsletter-heading">Mau Belajar Lebih Banyak?</h2>
+            <p>
+              Daftarkan dirimu untuk mendapatkan informasi terbaru dan penawaran spesial dari
+              program-program terbaik hariesok.id
+            </p>
+            <form class="newsletter-form" aria-label="Minat newsletter" novalidate>
+              <label class="sr-only" for="newsletter-email">Alamat email</label>
+              <input
+                id="newsletter-email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                placeholder="Masukkan Emailmu"
+              />
+              <button type="submit">Subscribe</button>
+            </form>
+            <p
+              id="newsletter-feedback"
+              class="newsletter-feedback"
+              role="status"
+              aria-live="polite"
+              hidden
+            ></p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <dialog id="course-detail" class="course-detail" aria-labelledby="detail-title">
+      <div class="detail-top">
+        <button
+          id="detail-close"
+          class="detail-close"
+          type="button"
+          aria-label="Tutup detail course"
+        >
+          ×
+        </button>
+      </div>
+      <div id="detail-content"></div>
+    </dialog>
+
+    <footer class="site-footer">
+      <div class="page-width footer-inner">
+        <div class="footer-main">
+          <div class="footer-brand">
+            <img
+              src="/assets/videobelajar-logo.svg"
+              alt="videobelajar"
+              width="215"
+              height="45"
+              loading="lazy"
+            />
+            <p class="footer-tagline">
+              Gali Potensi Anda Melalui Pembelajaran Video di hariesok.id!
+            </p>
+            <p>Jl. Usman Effendi No. 50 Lowokwaru, Malang</p>
+            <p>+62-877-7123-1234</p>
+          </div>
+          <div class="footer-groups">
+            <details class="footer-group">
+              <summary>
+                Kategori <img src="/assets/footer-arrow-right.svg" alt="" width="24" height="24" />
+              </summary>
+              <ul id="footer-categories"></ul>
+            </details>
+            <details class="footer-group">
+              <summary>
+                Perusahaan
+                <img src="/assets/footer-arrow-right.svg" alt="" width="24" height="24" />
+              </summary>
+              <ul>
+                <li>Tentang Kami</li>
+                <li>FAQ</li>
+                <li>Kebijakan Privasi</li>
+                <li>Ketentuan Layanan</li>
+                <li>Bantuan</li>
+              </ul>
+            </details>
+            <details class="footer-group">
+              <summary>
+                Komunitas <img src="/assets/footer-arrow-right.svg" alt="" width="24" height="24" />
+              </summary>
+              <ul>
+                <li>Tips Sukses</li>
+                <li>Blog</li>
+              </ul>
+            </details>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>@2023 Gerobak Sayur All Rights Reserved.</p>
+          <div class="social-icons" aria-label="Media sosial">
+            <img
+              src="/assets/social-linkedin.svg"
+              alt="LinkedIn"
+              width="36"
+              height="36"
+              loading="lazy"
+            />
+            <img
+              src="/assets/social-facebook.svg"
+              alt="Facebook"
+              width="36"
+              height="36"
+              loading="lazy"
+            />
+            <img
+              src="/assets/social-instagram.svg"
+              alt="Instagram"
+              width="36"
+              height="36"
+              loading="lazy"
+            />
+            <img
+              src="/assets/social-twitter.svg"
+              alt="Twitter"
+              width="36"
+              height="36"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

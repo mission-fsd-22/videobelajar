@@ -1,0 +1,393 @@
+:root {
+  /* Shared semantic colors. Keep role-specific shades distinct. */
+  --color-text-primary: #222325;
+  --color-page: #fffdf4;
+  --color-surface: #fff;
+  --color-text-on-action: #fff;
+  --color-focus: #1c7f32;
+  --color-border-soft: #e8e8e8;
+  --color-border-input-soft: #e9e9ee;
+  --color-text-muted: #777;
+  --color-text-subtle: #62666f;
+  --color-required: #f44336;
+  --color-border-input: #dfe0e4;
+  --color-phone-code: #f4f4f8;
+  --color-status-error-border: #f0b6b6;
+  --color-status-error-surface: #fff2f2;
+  --color-status-error-text: #a52222;
+  --color-status-success-border: #a8dda9;
+  --color-status-success-surface: #effaee;
+  --color-status-success-text: #216b2b;
+  --color-status-loading-border: #d8e4d4;
+  --color-status-loading-surface: #f5faf4;
+  --color-status-loading-text: #345b39;
+  --color-action: #3ecb4e;
+  --color-action-text: #259b36;
+  --color-border-invalid: #c93434;
+  --color-action-hover: #33b844;
+  --color-action-secondary-surface: #e5f9e1;
+  --color-action-secondary-text: #33bd43;
+  --color-action-secondary-hover: #d9f5d5;
+  --color-divider: #ececec;
+  --color-border-google: #e9e9e9;
+  --color-text-google: #545965;
+  --color-catalog-accent: #f36d26;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--color-text-primary);
+  background: var(--color-page);
+  line-height: 1.5;
+  scroll-behavior: smooth;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-width: 280px;
+}
+button,
+input {
+  font: inherit;
+}
+a {
+  color: inherit;
+}
+img {
+  max-width: 100%;
+}
+.page-width {
+  width: min(1200px, calc(100% - 48px));
+  margin-inline: auto;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+.site-header {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border-soft);
+}
+.header-inner {
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+}
+.brand img {
+  width: 215px;
+  height: auto;
+  display: block;
+}
+@media (max-width: 767px) {
+  .page-width {
+    width: min(100% - 40px, 560px);
+  }
+  .header-inner {
+    height: 72px;
+  }
+  .brand img {
+    width: 165px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+}
+
+/* Account pages share the public brand and keep their forms independent. */
+.account-main {
+  padding: 64px 20px 80px;
+}
+@media (min-width: 768px) {
+  .login-page .account-main {
+    display: grid;
+    place-items: center;
+    min-height: calc(100vh - 80px);
+    padding-block: 64px;
+  }
+}
+.account-card {
+  width: min(100%, 590px);
+  margin: auto;
+  padding: 36px;
+  border: 1px solid var(--color-border-input-soft);
+  border-radius: 5px;
+  background: var(--color-surface);
+}
+.account-heading {
+  text-align: center;
+  margin-bottom: 38px;
+}
+.account-heading h1 {
+  font-size: 2rem;
+  line-height: 1.2;
+  margin: 0 0 10px;
+  font-weight: 700;
+}
+.account-heading p {
+  font-size: 1rem;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+.account-form {
+  display: grid;
+  gap: 20px;
+}
+.form-field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.form-field label {
+  color: var(--color-text-subtle);
+  font-size: 1rem;
+}
+.required-mark {
+  color: var(--color-required);
+}
+.form-field input,
+.form-field select {
+  width: 100%;
+  height: 48px;
+  border: 1px solid var(--color-border-input);
+  border-radius: 6px;
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  padding: 0 14px;
+}
+.form-field select {
+  appearance: none;
+  background-image: url('/assets/dropdown-arrow.svg');
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 18px;
+  padding-right: 42px;
+}
+.password-field {
+  position: relative;
+}
+.password-field input {
+  padding-right: 50px;
+}
+.password-field img {
+  position: absolute;
+  right: 13px;
+  top: 50%;
+  width: 24px;
+  height: 24px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.phone-field {
+  display: flex;
+  gap: 16px;
+  min-width: 0;
+}
+.phone-field input {
+  flex: 1;
+  min-width: 0;
+}
+.phone-code {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 156px;
+  border: 1px solid var(--color-border-input);
+  border-radius: 6px;
+  background: var(--color-surface);
+  overflow: hidden;
+}
+.phone-code img:first-child {
+  width: 42px;
+  height: 46px;
+  padding: 10px;
+  background: var(--color-phone-code);
+  object-fit: contain;
+  border-right: 1px solid var(--color-border-input);
+}
+.phone-code img:last-child {
+  width: 20px;
+  height: 20px;
+  margin-left: auto;
+  margin-right: 10px;
+}
+.deferred-row {
+  text-align: right;
+  color: var(--color-text-subtle);
+  margin-top: -4px;
+}
+.account-feedback {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+}
+.account-feedback[hidden] {
+  display: none;
+}
+.account-form[hidden] {
+  display: none;
+}
+.account-feedback[data-state='error'] {
+  border: 1px solid var(--color-status-error-border);
+  background: var(--color-status-error-surface);
+  color: var(--color-status-error-text);
+}
+.account-feedback[data-state='success'] {
+  border: 1px solid var(--color-status-success-border);
+  background: var(--color-status-success-surface);
+  color: var(--color-status-success-text);
+}
+.account-feedback[data-state='loading'] {
+  border: 1px solid var(--color-status-loading-border);
+  background: var(--color-status-loading-surface);
+  color: var(--color-status-loading-text);
+}
+.signed-in-link {
+  margin-top: 16px;
+}
+#signed-in-route[hidden] + .signed-in-link {
+  display: none;
+}
+.google-control {
+  display: flex;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+}
+.auth-retry {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--color-action);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-action-text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.auth-retry[hidden] {
+  display: none;
+}
+.form-field [aria-invalid='true'] {
+  border-color: var(--color-border-invalid);
+}
+.account-actions {
+  display: grid;
+  gap: 16px;
+  margin-top: 4px;
+}
+.account-primary,
+.account-secondary,
+.account-google {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  width: 100%;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+.account-primary {
+  border: 1px solid var(--color-action);
+  background: var(--color-action);
+  color: var(--color-text-on-action);
+  cursor: default;
+}
+.account-primary[type='submit'] {
+  cursor: pointer;
+}
+.account-primary[type='submit']:hover {
+  background: var(--color-action-hover);
+}
+.account-secondary {
+  border: 1px solid var(--color-action-secondary-surface);
+  background: var(--color-action-secondary-surface);
+  color: var(--color-action-secondary-text);
+}
+.account-secondary:hover {
+  background: var(--color-action-secondary-hover);
+}
+.account-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-text-subtle);
+  text-align: center;
+}
+.account-divider::before,
+.account-divider::after {
+  content: '';
+  height: 1px;
+  flex: 1;
+  background: var(--color-divider);
+}
+.account-google {
+  gap: 8px;
+  border: 1px solid var(--color-border-google);
+  background: var(--color-surface);
+  color: var(--color-text-google);
+  cursor: default;
+}
+.account-google img {
+  width: 22px;
+  height: 22px;
+}
+@media (max-width: 767px) {
+  .account-main {
+    padding: 28px 20px 36px;
+  }
+  .account-card {
+    padding: 20px;
+    border-radius: 5px;
+  }
+  .account-heading {
+    margin-bottom: 26px;
+  }
+  .account-heading h1 {
+    font-size: 1.5rem;
+  }
+  .account-heading p {
+    font-size: 0.95rem;
+  }
+  .account-form {
+    gap: 18px;
+  }
+  .phone-field {
+    gap: 12px;
+  }
+  .phone-code {
+    flex-basis: 122px;
+    gap: 6px;
+  }
+  .phone-code img:first-child {
+    width: 38px;
+  }
+  .phone-code img:last-child {
+    width: 16px;
+    margin-right: 6px;
+  }
+}

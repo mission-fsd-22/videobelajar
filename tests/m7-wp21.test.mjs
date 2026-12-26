@@ -17,6 +17,7 @@ const { server, origin } = await createAppServer({
     if (value !== 'valid') throw new Error('invalid credential');
     return { sub: 'controlled-subject' };
   },
+  documentFault: ({ pathname }) => (pathname === '/server-error' ? 500 : undefined),
 }).listen({ port: 0 });
 const browser = await chromium.launch();
 
@@ -90,6 +91,10 @@ async function scenario(id, route, { marker = false, session = false, intercept 
     if (pathname === '/api/session') requests.push({ method: request.method() });
   });
   const response = await page.goto(origin + route);
+  assert.equal(
+    response.status(),
+    route === '/missing-page' ? 404 : route === '/server-error' ? 500 : 200,
+  );
   assert.equal(response.headers()['content-security-policy'], documentCsp);
   const module = await context.request.get(origin + '/session.js');
   assert.equal(module.status(), 200);
@@ -272,7 +277,11 @@ try {
 
   const docs = await scenario('error-document', '/missing-page');
   await docs.page.locator('#session-feedback').waitFor({ state: 'hidden' });
-  await close(docs, 'error-document', { moduleLoaded: true });
+  await close(docs, '404-document', { moduleLoaded: true });
+
+  const serverError = await scenario('server-error-document', '/server-error');
+  await serverError.page.locator('#session-feedback').waitFor({ state: 'hidden' });
+  await close(serverError, '500-document', { moduleLoaded: true });
 
   assert(observations.every((item) => item.requests.every((request) => request.method === 'GET')));
   writeFileSync(

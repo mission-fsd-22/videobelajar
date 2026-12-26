@@ -1,8 +1,8 @@
 import { setupAccountAuth } from '/account-auth.js';
+import { accountKey, isValidDemoEmail } from '/demo-state.js';
 
 const form = document.querySelector('#register-form');
 const feedback = document.querySelector('#register-feedback');
-const storageKey = 'videobelajar.demoAccount.v1';
 const auth = setupAccountAuth({
   form,
   container: document.querySelector('#google-control'),
@@ -63,8 +63,7 @@ form.addEventListener('submit', async (event) => {
   const confirmation = fields.passwordConfirmation.value;
 
   if (!name) return reject('name', 'Nama lengkap wajib diisi.');
-  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
-    return reject('email', 'Masukkan e-mail yang valid.');
+  if (!email || !isValidDemoEmail(email)) return reject('email', 'Masukkan e-mail yang valid.');
   if (gender !== 'Wanita' && gender !== 'Pria')
     return reject('gender', 'Pilih jenis kelamin Wanita atau Pria.');
   const phoneDigits = phone.replace(/\D/g, '');
@@ -78,7 +77,7 @@ form.addEventListener('submit', async (event) => {
 
   const record = { version: 1, name, email, gender, phone, password };
   try {
-    localStorage.setItem(storageKey, JSON.stringify(record));
+    localStorage.setItem(accountKey, JSON.stringify(record));
   } catch {
     showFeedback(
       'Pendaftaran belum tersimpan. Coba lagi saat penyimpanan browser tersedia.',

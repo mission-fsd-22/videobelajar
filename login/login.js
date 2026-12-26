@@ -1,4 +1,4 @@
-import { markerKey, readAccount } from '/demo-state.js';
+import { isValidDemoEmail, markerKey, readAccount } from '/demo-state.js';
 import { setupAccountAuth } from '/account-auth.js';
 
 const form = document.querySelector('#login-form');
@@ -42,7 +42,7 @@ form.addEventListener('submit', async (event) => {
 
   const email = emailField.value.trim();
   const password = passwordField.value;
-  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  if (!email || !isValidDemoEmail(email)) {
     return showError('Masukkan e-mail yang valid.', emailField);
   }
   if (!password) return showError('Kata sandi wajib diisi.', passwordField);

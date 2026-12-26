@@ -1,13 +1,17 @@
 export const accountKey = 'videobelajar.demoAccount.v1';
 export const markerKey = 'videobelajar.demoLoggedIn.v1';
 
+export function isValidDemoEmail(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
 export function readAccount() {
   try {
     const record = JSON.parse(localStorage.getItem(accountKey));
     if (!record || record.version !== 1 ||
         !['name', 'email', 'phone', 'password'].every(key =>
           typeof record[key] === 'string' && record[key].trim()) ||
-        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(record.email) ||
+        !isValidDemoEmail(record.email) ||
         !['Wanita', 'Pria'].includes(record.gender)) return null;
     return record;
   } catch {

@@ -107,6 +107,7 @@ async function staticFile(request, response, pathname) {
     '/error.css',
     '/styles.css',
     '/demo-state.js',
+    '/session.js',
     '/account-auth.js',
     '/login',
     '/login/',

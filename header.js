@@ -1,4 +1,5 @@
 import { isDemoLoggedIn, markerKey } from '/demo-state.js';
+import { readSession } from '/session.js';
 
 export const wideHeader = window.matchMedia('(min-width: 48rem)');
 
@@ -27,14 +28,6 @@ if (document.querySelector('.public-nav')) {
     menuButton.hidden = loggedIn || value === 'resolving' || value === 'error';
     if (!loggedIn) closeDropdown();
     syncNavigation();
-  }
-
-  async function readSession() {
-    const response = await fetch('/api/session', { cache: 'no-store' });
-    if (!response.ok) throw new Error('session');
-    const data = await response.json();
-    if (typeof data.authenticated !== 'boolean') throw new Error('session');
-    return data.authenticated;
   }
 
   async function resolveSession() {

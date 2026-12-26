@@ -1,12 +1,5 @@
 import { isDemoLoggedIn } from '/demo-state.js';
-
-async function sessionStatus() {
-  const response = await fetch('/api/session', { cache: 'no-store' });
-  if (!response.ok) throw new Error('session');
-  const data = await response.json();
-  if (typeof data.authenticated !== 'boolean') throw new Error('session');
-  return data.authenticated;
-}
+import { readSession } from '/session.js';
 
 function loadGis() {
   if (window.google?.accounts?.id) return Promise.resolve(window.google.accounts.id);
@@ -112,7 +105,7 @@ export function setupAccountAuth({ form, container, feedback, label }) {
   }
 
   async function guard() {
-    const authenticated = await sessionStatus();
+    const authenticated = await readSession();
     if (authenticated || isDemoLoggedIn()) {
       ready = false;
       form.hidden = true;
@@ -141,7 +134,7 @@ export function setupAccountAuth({ form, container, feedback, label }) {
         body: JSON.stringify({ credential: value }),
       });
       if (!response.ok) throw new Error('credential');
-      if (!(await sessionStatus())) throw new Error('session');
+      if (!(await readSession())) throw new Error('session');
       window.location.assign('/beranda');
     } catch {
       message('Masuk dengan Google gagal. Coba lagi.');

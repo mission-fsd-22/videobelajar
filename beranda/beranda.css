@@ -6,7 +6,7 @@
 }
 .header-category {
   position: relative;
-  color: #777;
+  color: var(--color-text-muted);
   font-size: 0.95rem;
   font-weight: 600;
 }
@@ -32,7 +32,7 @@
   max-width: min(280px, calc(100vw - 40px));
   padding: 4px;
   border-radius: 10px;
-  background: #fff;
+  background: var(--color-surface);
   box-shadow:
     0 18px 28px rgba(62, 67, 74, 0.15),
     0 0 1px rgba(62, 67, 74, 0.31);
@@ -47,7 +47,7 @@
   padding: 10px 12px;
   border: 0;
   border-radius: 6px;
-  background: #fff;
+  background: var(--color-surface);
   color: rgba(51, 51, 51, 0.68);
   text-align: left;
   font-family: 'DM Sans', Arial, sans-serif;
@@ -62,7 +62,7 @@
 .category-dropdown .category-choice:hover,
 .category-dropdown .category-choice:focus-visible {
   background: #f4f5fa;
-  color: #222325;
+  color: var(--color-text-primary);
 }
 .public-links {
   display: flex;
@@ -87,14 +87,14 @@
   font-weight: 700;
 }
 .login-link {
-  border: 1px solid #3ecb4e;
-  background: #3ecb4e;
-  color: #fff;
+  border: 1px solid var(--color-action);
+  background: var(--color-action);
+  color: var(--color-text-on-action);
 }
 .register-link {
-  border: 1px solid #3ecb4e;
-  background: #fff;
-  color: #259b36;
+  border: 1px solid var(--color-action);
+  background: var(--color-surface);
+  color: var(--color-action-text);
 }
 .public-links a:hover {
   filter: brightness(0.94);
@@ -104,7 +104,7 @@
   height: 44px;
   overflow: hidden;
   padding: 0;
-  border: 1px solid #e8e8e8;
+  border: 1px solid var(--color-border-soft);
   border-radius: 10px;
   background: #f4f4f4;
   cursor: pointer;
@@ -125,9 +125,9 @@
   right: 0;
   min-width: 148px;
   padding: 6px;
-  border: 1px solid #e8e8e8;
+  border: 1px solid var(--color-border-soft);
   border-radius: 8px;
-  background: #fff;
+  background: var(--color-surface);
   box-shadow: 0 8px 22px #0002;
 }
 .account-dropdown[hidden] {
@@ -138,7 +138,7 @@
   padding: 10px 12px;
   border: 0;
   border-radius: 5px;
-  background: #fff;
+  background: var(--color-surface);
   text-align: left;
   font: inherit;
   cursor: pointer;
@@ -151,8 +151,8 @@
   max-width: 1200px;
   margin: 0 auto;
   padding: 8px 20px;
-  color: #a52222;
-  background: #fff2f2;
+  color: var(--color-status-error-text);
+  background: var(--color-status-error-surface);
 }
 .session-feedback[hidden] {
   display: none;
@@ -176,7 +176,7 @@
   position: relative;
   overflow: hidden;
   border-radius: 10px;
-  color: #fff;
+  color: var(--color-text-on-action);
   text-align: center;
   background-position: center;
   background-size: cover;
@@ -219,8 +219,8 @@
   min-height: 42px;
   padding: 8px 24px;
   border-radius: 9px;
-  background: #3ecb4e;
-  color: #fff;
+  background: var(--color-action);
+  color: var(--color-text-on-action);
   font-weight: 700;
   text-decoration: none;
 }
@@ -236,7 +236,7 @@
   margin: 0 0 8px;
 }
 .catalog-intro {
-  color: #777;
+  color: var(--color-text-muted);
   margin: 0 0 42px;
 }
 .course-tabs {
@@ -263,7 +263,7 @@
   cursor: pointer;
 }
 .course-tab[aria-current='true'] {
-  color: #f36d26;
+  color: var(--color-catalog-accent);
 }
 .course-tab[aria-current='true']::after {
   content: '';
@@ -273,7 +273,7 @@
   bottom: 0;
   height: 5px;
   border-radius: 5px;
-  background: #f36d26;
+  background: var(--color-catalog-accent);
 }
 .catalog-status:empty {
   display: none;
@@ -292,7 +292,7 @@
   padding: 18px;
   border: 1px solid #eee;
   border-radius: 10px;
-  background: #fff;
+  background: var(--color-surface);
   box-shadow: 0 4px 8px #00000012;
   cursor: pointer;
 }
@@ -300,7 +300,7 @@
   box-shadow: 0 8px 18px #0000001c;
 }
 .course-card:focus-visible {
-  outline: 3px solid #f36d26;
+  outline: 3px solid var(--color-catalog-accent);
   outline-offset: 3px;
 }
 .course-detail {
@@ -332,7 +332,7 @@
   cursor: pointer;
 }
 .detail-close:focus-visible {
-  outline: 3px solid #f36d26;
+  outline: 3px solid var(--color-catalog-accent);
 }
 .detail-cover {
   display: block;
@@ -361,7 +361,7 @@
   display: block;
 }
 .detail-instructor span {
-  color: #777;
+  color: var(--color-text-muted);
 }
 .detail-summary {
   display: flex;
@@ -370,7 +370,7 @@
   gap: 16px;
 }
 .detail-summary strong {
-  color: #3ecb4e;
+  color: var(--color-action);
   font-size: 1.35rem;
 }
 @media (max-width: 767px) {
@@ -420,7 +420,7 @@
 }
 .course-instructor span {
   font-size: 0.88rem;
-  color: #777;
+  color: var(--color-text-muted);
 }
 .course-bottom {
   display: flex;
@@ -443,13 +443,13 @@
 .rating-value {
   margin-left: 6px;
   font-size: 0.84rem;
-  color: #777;
+  color: var(--color-text-muted);
   white-space: nowrap;
 }
 .course-price {
   margin-left: auto;
   font-size: 1.35rem;
-  color: #3ecb4e;
+  color: var(--color-action);
   white-space: nowrap;
 }
 .newsletter {
@@ -484,7 +484,7 @@
   max-width: 525px;
   margin: auto;
   padding: 8px;
-  background: #fff;
+  background: var(--color-surface);
   border-radius: 10px;
 }
 .newsletter-form input {
@@ -493,14 +493,14 @@
   border: 0;
   padding: 8px 18px;
   color: #222;
-  background: #fff;
+  background: var(--color-surface);
   outline-offset: 0;
 }
 .newsletter-form button {
   border: 0;
   border-radius: 8px;
   background: #ffbd3d;
-  color: #fff;
+  color: var(--color-text-on-action);
   font-weight: 700;
   min-height: 42px;
   padding: 8px 24px;
@@ -508,11 +508,11 @@
 }
 .newsletter-feedback {
   margin: 12px auto 0;
-  color: #fff;
+  color: var(--color-text-on-action);
   font-weight: 600;
 }
 .site-footer {
-  background: #fff;
+  background: var(--color-surface);
   border-top: 1px solid #e6e6e6;
 }
 .footer-inner {
@@ -557,7 +557,7 @@
   list-style: none;
   padding: 0;
   margin: 12px 0;
-  color: #777;
+  color: var(--color-text-muted);
 }
 .footer-group li {
   margin: 0 0 12px;
@@ -569,7 +569,7 @@
   white-space: normal;
 }
 .footer-group .category-choice[aria-current='true'] {
-  color: #222325;
+  color: var(--color-text-primary);
   font-weight: 700;
 }
 .footer-bottom {
@@ -579,8 +579,8 @@
   gap: 24px;
   margin-top: 50px;
   padding-top: 24px;
-  border-top: 1px solid #e8e8e8;
-  color: #777;
+  border-top: 1px solid var(--color-border-soft);
+  color: var(--color-text-muted);
 }
 .footer-bottom p {
   margin: 0;
@@ -627,7 +627,7 @@
     padding: 12px;
     display: grid;
     gap: 8px;
-    background: #fff;
+    background: var(--color-surface);
     border: 1px solid #ddd;
     border-radius: 10px;
     box-shadow: 0 12px 28px #0002;

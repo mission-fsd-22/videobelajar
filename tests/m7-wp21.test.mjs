@@ -241,6 +241,10 @@ try {
           body: '{"authenticated":"true"}',
         }),
     ],
+    [
+      'null-shape',
+      (route) => route.fulfill({ status: 200, contentType: 'application/json', body: 'null' }),
+    ],
     ['network', (route) => route.abort()],
   ];
   for (const [id, intercept] of failureCases) {
@@ -255,11 +259,12 @@ try {
         await (await import('/session.js')).readSession();
         return null;
       } catch (caught) {
-        return caught.message;
+        return { name: caught.name, message: caught.message };
       }
     });
-    if (id === 'status' || id === 'shape') assert.equal(error, 'session');
-    else assert(error);
+    if (id === 'status' || id === 'shape' || id === 'null-shape') {
+      assert.deepEqual(error, { name: 'Error', message: 'session' });
+    } else assert(error?.message);
     if (id === 'status') {
       await item.context.unroute('**/api/session');
       await item.page.locator('#auth-retry').click();

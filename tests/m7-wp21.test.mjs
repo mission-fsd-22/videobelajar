@@ -79,6 +79,11 @@ async function scenario(id, route, { marker = false, session = false, intercept 
   const page = await context.newPage();
   const requests = [];
   const apiEvents = [];
+  const cspConsole = [];
+  page.on('console', (message) => {
+    if (/Content-Security-Policy|violat(?:es|ion)/i.test(message.text()))
+      cspConsole.push(message.text());
+  });
   page.on('request', (request) => {
     const pathname = new URL(request.url()).pathname;
     if (pathname.startsWith('/api/')) apiEvents.push({ method: request.method(), pathname });
@@ -94,6 +99,7 @@ async function scenario(id, route, { marker = false, session = false, intercept 
     page,
     requests,
     apiEvents,
+    cspConsole,
     violations,
     policy: response.headers()['content-security-policy'],
   };
@@ -101,6 +107,7 @@ async function scenario(id, route, { marker = false, session = false, intercept 
 
 async function close(item, id, details) {
   assert.deepEqual(item.violations, [], `${id}: CSP violations`);
+  assert.deepEqual(item.cspConsole, [], `${id}: CSP console`);
   const fetchOptions = await item.page.evaluate(() => globalThis.sessionFetchOptions);
   assert(fetchOptions.length > 0, `${id}: session fetch`);
   assert(
@@ -112,6 +119,7 @@ async function close(item, id, details) {
     ...details,
     requests: item.requests,
     apiEvents: item.apiEvents,
+    cspConsole: item.cspConsole,
     fetchOptions,
     cspViolations: item.violations,
   });
@@ -142,6 +150,10 @@ try {
 
   const google = await scenario('google', '/beranda', { marker: true, session: true });
   await google.page.locator('#demo-avatar').waitFor({ state: 'visible' });
+  assert.deepEqual(
+    await google.page.evaluate(async () => (await import('/session.js')).readSession()),
+    true,
+  );
   assert.equal(
     await google.page.locator('#demo-avatar').getAttribute('aria-label'),
     'Buka menu akun Google',
